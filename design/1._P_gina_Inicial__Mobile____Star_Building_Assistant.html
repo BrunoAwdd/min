@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Star Building Assistant — Grandes ideias. Pequenos blocos.</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed-dim": "#ddc57a",
+            "surface": "#faf9fc",
+            "on-primary-container": "#fffbff",
+            "on-background": "#1a1c1e",
+            "primary": "#614ca9",
+            "tertiary-fixed": "#fbe193",
+            "on-error": "#ffffff",
+            "inverse-primary": "#ccbdff",
+            "outline-variant": "#cac4d3",
+            "primary-container": "#7a66c4",
+            "on-error-container": "#93000a",
+            "secondary-fixed": "#ffd7f5",
+            "on-primary": "#ffffff",
+            "on-secondary-fixed": "#370236",
+            "secondary-fixed-dim": "#f7afeb",
+            "on-primary-fixed-variant": "#4c3692",
+            "error": "#ba1a1a",
+            "background": "#faf9fc",
+            "surface-container": "#eeedf0",
+            "on-tertiary-container": "#4e3e00",
+            "on-tertiary-fixed-variant": "#564504",
+            "surface-tint": "#644fac",
+            "on-secondary": "#ffffff",
+            "tertiary": "#6f5d1d",
+            "on-surface-variant": "#484551",
+            "inverse-on-surface": "#f1f0f3",
+            "surface-dim": "#dadadc",
+            "inverse-surface": "#2f3033",
+            "on-secondary-container": "#7b4175",
+            "surface-container-high": "#e8e8eb",
+            "surface-bright": "#faf9fc",
+            "primary-fixed": "#e7deff",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed": "#231b00",
+            "surface-container-highest": "#e3e2e5",
+            "surface-variant": "#e3e2e5",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-container": "#c1aa62",
+            "secondary": "#85497e",
+            "on-primary-fixed": "#1f005f",
+            "outline": "#797582",
+            "on-surface": "#1a1c1e",
+            "surface-container-low": "#f4f3f6",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#6a3264",
+            "secondary-container": "#fdb5f1",
+            "primary-fixed-dim": "#ccbdff"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin-tablet": "2rem",
+            "gutter-desktop": "1.5rem",
+            "margin-desktop": "3rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "label-md": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "body-md": ["DM Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-sm": ["DM Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-lg": ["DM Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "display-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "display": ["48px", { "lineHeight": "56px", "fontWeight": "800" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-sm": ["10px", { "lineHeight": "12px", "fontWeight": "700" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "fontWeight": "600" }],
+            "display-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "800" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    .pastel-shadow {
+      box-shadow: 0 4px 16px -2px rgba(97, 76, 169, 0.08), 0 12px 32px -4px rgba(97, 76, 169, 0.12);
+    }
+  </style>
+</head>
+<body class="bg-primary-fixed text-on-surface antialiased selection:bg-primary selection:text-on-primary">
+<!-- Mobile Header (TopAppBar) -->
+<header class="sticky top-0 z-50 w-full bg-primary-fixed/90 backdrop-blur-md shadow-sm">
+<div class="flex justify-between items-center w-full px-margin py-space-sm">
+<!-- Brand Logo -->
+<a class="flex items-center gap-space-sm group" href="#">
+<div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-sm group-active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">view_in_ar</span>
+</div>
+<span class="font-headline-sm text-headline-sm font-extrabold tracking-tight text-on-primary-fixed">Star Building</span>
+</a>
+<!-- Right Controls: PT-BR / EN + Entrar -->
+<div class="flex items-center gap-space-sm">
+<button class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-primary-fixed-dim/60 text-on-primary-fixed-variant font-label-md text-label-md active:scale-95 transition-all" id="lang-toggle" type="button">
+<span class="material-symbols-outlined text-sm">language</span>
+<span id="lang-label">PT-BR</span>
+</button>
+<a class="px-4 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-sm hover:bg-on-primary-fixed-variant active:scale-95 transition-all" href="#entrar">
+          Entrar
+        </a>
+</div>
+</div>
+</header>
+<main class="w-full overflow-hidden">
+<!-- HERO SECTION (Lavanda Pastel) -->
+<section class="relative bg-primary-fixed pt-space-lg pb-space-xl px-margin">
+<div class="flex flex-col items-center text-center gap-space-md">
+<!-- Pill Badge -->
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md shadow-sm">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span>Seu guia 3D passo a passo</span>
+</div>
+<!-- Headline -->
+<h1 class="font-display-mobile text-display-mobile text-on-primary-fixed tracking-tight">
+          Grandes ideias. Pequenos blocos.
+        </h1>
+<!-- Subtitle -->
+<p class="font-body-lg text-body-lg text-on-primary-fixed-variant max-w-sm">
+          Transforme plantas complexas em construções relaxantes. Visualize cada camada em 3D e construa no seu ritmo.
+        </p>
+<!-- Pill CTAs -->
+<div class="flex flex-col w-full gap-space-sm mt-space-xs">
+<a class="w-full py-3.5 px-6 rounded-full bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 pastel-shadow hover:bg-on-primary-fixed-variant active:scale-95 transition-all" href="#comecar">
+<span>Começar a construir</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</a>
+<a class="w-full py-3.5 px-6 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-secondary-fixed-dim active:scale-95 transition-all" href="#como-funciona">
+<span class="material-symbols-outlined text-lg">play_circle</span>
+<span>Veja como funciona</span>
+</a>
+</div>
+<!-- 3D Isometric Showcase -->
+<div class="relative w-full mt-space-md">
+<div class="rounded-lg overflow-hidden pastel-shadow bg-primary-fixed-dim/40 p-2">
+<img alt="Maquete 3D isométrica de uma cabana de madeira fantástica com telhado roxo" class="w-full h-auto rounded-lg object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrDQgg8Rv0L8isL8jPNLgn5jWorAdvwcQ3V6i0D6kCdRdJOC9R1o86f6g0RxtHT0ITnzLqQB7oQE1Y4vZjUyQ0MF8PDP1CVHr3QbgcKK_JqwrQXDeSYwwrtcJxDq0UwUD9zLL6yokue_ZW2DmmC2EdRi1lPxppRjhMBOGo8Ydtn_jBh-fwW0ltjJPIYY_wbAy7lL3DmqTwCwaaUniBB-LIGncF6gEFKCg9H8h1w_6KY2"/>
+</div>
+<!-- Floating Layer Pill -->
+<div class="absolute -bottom-3 left-4 right-4 bg-tertiary-fixed text-on-tertiary-fixed px-4 py-2.5 rounded-full pastel-shadow flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">layers</span>
+<span class="font-label-md text-label-md">Camada 14 de 28</span>
+</div>
+<span class="font-label-sm text-label-sm bg-on-tertiary-fixed text-tertiary-fixed px-2.5 py-0.5 rounded-full">1.240 blocos</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 2: DO ARQUIVO À CONSTRUÇÃO (Blush Pink) -->
+<section class="relative bg-secondary-fixed rounded-t-xl -mt-4 pt-space-xl pb-space-xl px-margin" id="como-funciona">
+<div class="flex flex-col gap-space-lg">
+<div class="text-center flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md text-on-secondary-container uppercase tracking-wider">Fluxo Simples</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-secondary-fixed">
+            Do arquivo à construção
+          </h2>
+<p class="font-body-md text-body-md text-on-secondary-fixed-variant">
+            Sem planilhas confusas. Apenas três passos para dar vida ao seu próximo projeto.
+          </p>
+</div>
+<!-- 3 Steps Cards -->
+<div class="flex flex-col gap-space-md">
+<!-- Step 1: Importe -->
+<div class="bg-secondary-fixed-dim/50 rounded-lg p-space-md flex items-start gap-space-md">
+<div class="w-12 h-12 shrink-0 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined">upload_file</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm bg-on-secondary-fixed text-secondary-fixed px-2 py-0.5 rounded-full">01</span>
+<h3 class="font-headline-sm text-headline-sm text-on-secondary-fixed">Importe</h3>
+</div>
+<p class="font-body-md text-body-md text-on-secondary-fixed-variant">
+                Suba arquivos .litematic ou .schem diretamente do seu celular ou escolha da nossa biblioteca.
+              </p>
+</div>
+</div>
+<!-- Step 2: Aprenda -->
+<div class="bg-secondary-fixed-dim/50 rounded-lg p-space-md flex items-start gap-space-md">
+<div class="w-12 h-12 shrink-0 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined">view_in_ar</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm bg-on-secondary-fixed text-secondary-fixed px-2 py-0.5 rounded-full">02</span>
+<h3 class="font-headline-sm text-headline-sm text-on-secondary-fixed">Aprenda</h3>
+</div>
+<p class="font-body-md text-body-md text-on-secondary-fixed-variant">
+                Gire o modelo em 3D, isole camadas e confira a lista exata de materiais antes de começar.
+              </p>
+</div>
+</div>
+<!-- Step 3: Construa -->
+<div class="bg-secondary-fixed-dim/50 rounded-lg p-space-md flex items-start gap-space-md">
+<div class="w-12 h-12 shrink-0 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined">handyman</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm bg-on-secondary-fixed text-secondary-fixed px-2 py-0.5 rounded-full">03</span>
+<h3 class="font-headline-sm text-headline-sm text-on-secondary-fixed">Construa</h3>
+</div>
+<p class="font-body-md text-body-md text-on-secondary-fixed-variant">
+                Avance bloco por bloco no seu mundo sem perder a conta das coordenadas.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: CONSTRUA POR ESTRUTURAS (Warm Pastel / Tertiary Fixed) -->
+<section class="relative bg-tertiary-fixed rounded-t-xl -mt-4 pt-space-xl pb-space-xl px-margin">
+<div class="flex flex-col gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md text-on-tertiary-fixed-variant uppercase tracking-wider">Precisão Visual</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-tertiary-fixed">
+            Construa por estruturas
+          </h2>
+<p class="font-body-md text-body-md text-on-tertiary-fixed-variant">
+            Dividimos grandes construções em etapas lógicas: fundação, paredes, telhado e detalhes.
+          </p>
+</div>
+<!-- Demonstration Image -->
+<div class="rounded-lg overflow-hidden pastel-shadow bg-tertiary-fixed-dim/40 p-1.5">
+<img alt="Demonstração 3D isométrica de construção de parede passo a passo" class="w-full h-auto rounded-lg object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrBHVQh6c95_NIEr5AwF4w7_4iWGgRfsgsXBGf3o1wq_kKTOa5WybxvY6uN9nBue6Q90smulXGI4fR0fZnFkw8KiC9Siu0_WXD1x6bUl2ODDNN6Qrk_Ki3GLrDrSCssXciZBYq_uXYbXkBd0wSJxs4aFUxk7P3v1p37L0IGzoTnHBaVCDgztdG95bzT-EexbbevvdUCHssMtva54jeriLUI50EZ-SHOUTYO1s5rI8HgI"/>
+</div>
+<!-- Checklist de Etapas -->
+<div class="bg-tertiary-fixed-dim/50 rounded-lg p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between pb-2">
+<span class="font-headline-sm text-headline-sm text-on-tertiary-fixed">Checklist da Etapa</span>
+<span class="font-label-sm text-label-sm bg-primary text-on-primary px-2.5 py-1 rounded-full">2 de 4</span>
+</div>
+<label class="flex items-center gap-3 p-2.5 rounded-DEFAULT bg-primary-fixed/80 text-on-primary-fixed">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-body-md line-through opacity-75">Base de Tijolos de Pedra (×48)</span>
+</label>
+<label class="flex items-center gap-3 p-2.5 rounded-DEFAULT bg-primary-fixed/80 text-on-primary-fixed">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-body-md line-through opacity-75">Pilares de Carvalho Escuro (×16)</span>
+</label>
+<label class="flex items-center gap-3 p-2.5 rounded-DEFAULT bg-secondary-fixed text-on-secondary-fixed pastel-shadow">
+<span class="material-symbols-outlined text-secondary">radio_button_unchecked</span>
+<span class="font-label-lg text-label-lg">Parede de Tábuas de Carvalho (×32)</span>
+</label>
+<label class="flex items-center gap-3 p-2.5 rounded-DEFAULT bg-tertiary-fixed/70 text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined">radio_button_unchecked</span>
+<span class="font-body-md text-body-md">Lanternas e Vidro Tingido (×12)</span>
+</label>
+</div>
+</div>
+</section>
+<!-- SECTION 4: DOIS MODOS (Criativo em Lavanda, Survival em Menta/Pastel) -->
+<section class="relative bg-primary-fixed rounded-t-xl -mt-4 pt-space-xl pb-space-xl px-margin">
+<div class="flex flex-col gap-space-lg">
+<div class="text-center flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md text-on-primary-fixed-variant uppercase tracking-wider">Feito para o seu estilo</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-primary-fixed">
+            Dois modos de jogar
+          </h2>
+</div>
+<!-- Bento Cards for Modes -->
+<div class="flex flex-col gap-space-md">
+<!-- Modo Criativo (Lavanda) -->
+<div class="bg-primary-fixed-dim/60 rounded-lg p-space-lg flex flex-col gap-space-sm pastel-shadow">
+<div class="flex items-center justify-between">
+<span class="px-3 py-1 rounded-full bg-primary text-on-primary font-label-md text-label-md">Modo Criativo</span>
+<span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">palette</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-primary-fixed">Foco total no design</h3>
+<p class="font-body-md text-body-md text-on-primary-fixed-variant">
+              Navegue livremente por camadas, experimente paletas de blocos e visualize ângulos impossíveis sem distrações.
+            </p>
+</div>
+<!-- Modo Survival (Menta / Tertiary Pastel) -->
+<div class="bg-tertiary-fixed rounded-lg p-space-lg flex flex-col gap-space-sm pastel-shadow">
+<div class="flex items-center justify-between">
+<span class="px-3 py-1 rounded-full bg-on-tertiary-fixed text-tertiary-fixed font-label-md text-label-md">Modo Survival</span>
+<span class="material-symbols-outlined text-on-tertiary-fixed text-2xl" style="font-variation-settings: 'FILL' 1;">backpack</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-tertiary-fixed">Inventário sob controle</h3>
+<p class="font-body-md text-body-md text-on-tertiary-fixed-variant">
+              Lista exata de recursos por etapa, cálculo de baús necessários e progresso salvo automaticamente.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 5: SEGUNDA TELA (Blush Pink) -->
+<section class="relative bg-secondary-fixed rounded-t-xl -mt-4 pt-space-xl pb-space-xl px-margin">
+<div class="flex flex-col gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md text-on-secondary-container uppercase tracking-wider">Companheiro de Mesa</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-secondary-fixed">
+            Sua segunda tela perfeita
+          </h2>
+<p class="font-body-md text-body-md text-on-secondary-fixed-variant">
+            Deixe o jogo em tela cheia no PC ou console enquanto acompanha cada passo no celular ao lado do teclado.
+          </p>
+</div>
+<div class="rounded-lg overflow-hidden pastel-shadow bg-secondary-fixed-dim/40 p-1.5">
+<img alt="Setup gamer aconchegante com celular mostrando o tutorial 3D ao lado do teclado" class="w-full h-auto rounded-lg object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrA7ERGng1ZGBQuFn05hcrihTlyH68SEeB3uqpLW6VBLWbqHBgg538ozdE0ChCprxssBz1J5U3r1UZEBeeemTr9On1MEZAfBgoSqVuBXalwKI3xFG8wcfjeID-0K4c1xMgxq3zdUA08O653uOMAS4lqdy0Fz9GphLAKjlmEg1McZkm72de1fiUrjT98feyqzof5yEx4Z-EamIdXa3q_3NGtVBKFO2ePrzLsWlGUwtIWF"/>
+</div>
+</div>
+</section>
+<!-- SECTION 6: CTA FINAL & RODAPÉ (Ameixa Profundo) -->
+<footer class="relative bg-on-secondary-fixed text-secondary-fixed rounded-t-xl -mt-4 pt-space-xl pb-space-xl px-margin" id="comecar">
+<div class="flex flex-col items-center text-center gap-space-md">
+<div class="w-14 h-14 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center pastel-shadow">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">view_in_ar</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-secondary-fixed">
+          Pronto para construir sem estresse?
+        </h2>
+<p class="font-body-md text-body-md text-secondary-fixed-dim max-w-xs">
+          Comece gratuitamente hoje mesmo e transforme suas ideias em mundos incríveis.
+        </p>
+<a class="w-full py-4 px-6 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-lg text-label-lg flex items-center justify-center gap-2 pastel-shadow active:scale-95 transition-all mt-space-xs" href="#entrar">
+<span>Criar conta grátis</span>
+<span class="material-symbols-outlined text-lg">rocket_launch</span>
+</a>
+<!-- Footer Links -->
+<div class="w-full pt-space-lg mt-space-md flex flex-col gap-space-sm items-center">
+<div class="flex items-center gap-space-lg font-label-md text-label-md text-secondary-fixed-dim">
+<a class="hover:text-secondary-fixed" href="#">Termos</a>
+<a class="hover:text-secondary-fixed" href="#">Privacidade</a>
+<a class="hover:text-secondary-fixed" href="#">Contato</a>
+</div>
+<p class="font-body-sm text-body-sm text-secondary-fixed-dim/75">
+            © 2025 Star Building Assistant. Feito para criadores.
+          </p>
+</div>
+</div>
+</footer>
+</main>
+<script>
+    const langToggle = document.getElementById('lang-toggle');
+    const langLabel = document.getElementById('lang-label');
+    if (langToggle && langLabel) {
+      langToggle.addEventListener('click', () => {
+        langLabel.textContent = langLabel.textContent === 'PT-BR' ? 'EN' : 'PT-BR';
+      });
+    }
+  </script>
+</body></html>

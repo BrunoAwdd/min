@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Importação de Arquivos — Star Building Assistant</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed-dim": "#ddc57a",
+            "surface": "#faf9fc",
+            "on-primary-container": "#fffbff",
+            "on-background": "#1a1c1e",
+            "primary": "#614ca9",
+            "tertiary-fixed": "#fbe193",
+            "on-error": "#ffffff",
+            "inverse-primary": "#ccbdff",
+            "outline-variant": "#cac4d3",
+            "primary-container": "#7a66c4",
+            "on-error-container": "#93000a",
+            "secondary-fixed": "#ffd7f5",
+            "on-primary": "#ffffff",
+            "on-secondary-fixed": "#370236",
+            "secondary-fixed-dim": "#f7afeb",
+            "on-primary-fixed-variant": "#4c3692",
+            "error": "#ba1a1a",
+            "background": "#faf9fc",
+            "surface-container": "#eeedf0",
+            "on-tertiary-container": "#4e3e00",
+            "on-tertiary-fixed-variant": "#564504",
+            "surface-tint": "#644fac",
+            "on-secondary": "#ffffff",
+            "tertiary": "#6f5d1d",
+            "on-surface-variant": "#484551",
+            "inverse-on-surface": "#f1f0f3",
+            "surface-dim": "#dadadc",
+            "inverse-surface": "#2f3033",
+            "on-secondary-container": "#7b4175",
+            "surface-container-high": "#e8e8eb",
+            "surface-bright": "#faf9fc",
+            "primary-fixed": "#e7deff",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed": "#231b00",
+            "surface-container-highest": "#e3e2e5",
+            "surface-variant": "#e3e2e5",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-container": "#c1aa62",
+            "secondary": "#85497e",
+            "on-primary-fixed": "#1f005f",
+            "outline": "#797582",
+            "on-surface": "#1a1c1e",
+            "surface-container-low": "#f4f3f6",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#6a3264",
+            "secondary-container": "#fdb5f1",
+            "primary-fixed-dim": "#ccbdff"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin-tablet": "2rem",
+            "gutter-desktop": "1.5rem",
+            "margin-desktop": "3rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "label-md": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "body-md": ["DM Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-sm": ["DM Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-lg": ["DM Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "display-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "display": ["48px", { "lineHeight": "56px", "fontWeight": "800" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-sm": ["10px", { "lineHeight": "12px", "fontWeight": "700" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "fontWeight": "600" }],
+            "display-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "800" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .ambient-card {
+      box-shadow: 0 4px 16px -2px rgba(97, 76, 169, 0.06), 0 12px 32px -4px rgba(97, 76, 169, 0.08);
+    }
+    .dropzone-active {
+      transform: scale(1.01);
+      box-shadow: 0 0 0 4px rgba(122, 102, 196, 0.2);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="flex min-h-screen w-full">
+<!-- Left SideNavBar (Persistent) -->
+<aside class="fixed docked left-0 top-0 h-screen w-64 rounded-r-lg bg-surface-container-low dark:bg-inverse-surface z-30 shrink-0">
+<div class="flex flex-col justify-between h-full px-4 py-6">
+<div class="flex flex-col gap-8">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-3">
+<img alt="Avatar do construtor" class="w-10 h-10 rounded-full object-cover bg-primary-fixed" data-alt="Minimalist pastel 3D voxel star emblem floating over a soft lavender circular badge, clean studio lighting, gentle shadows, modern light-mode UI icon aesthetic with purple and cream accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBR6xDS_K2Z5gihXFfhSracXKNktyjfcI8Cu-IN0KiWVk2_giODZYfH6cVIMaB_GfsCkgYYWk0ggZYiU8fYznyCqclJLCM_tJwfvJgbtvW6ThHRPi8bZLLgyzy7Dv7k47Tjnd4hoLeFbTjmDWBdIt8sfpFT8JkvYAnAiJYPaRWc2PQ8xeaTOUoJ39qgNAn7ybQXP6ZwBQP1tUtzEokk7dCEmM_U407O2iITMf6yQ-8"/>
+<div class="flex flex-col">
+<span class="text-headline-sm font-headline-sm font-extrabold text-primary dark:text-inverse-primary tracking-tight">Star Building</span>
+<span class="text-label-md font-label-md text-on-surface-variant">Estúdio 3D</span>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<nav aria-label="Navegação principal" class="flex flex-col gap-1.5">
+<a class="flex items-center gap-3 px-4 py-3 text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface rounded-full active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">folder_open</span>
+<span>Meus Projetos</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-4 py-3 text-label-lg font-label-lg text-primary dark:text-inverse-primary font-bold bg-primary-fixed/60 hover:bg-surface-container dark:hover:bg-surface-container-high rounded-full active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">upload_file</span>
+<span>Importar</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface rounded-full active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">view_in_ar</span>
+<span>Espaço 3D</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface rounded-full active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span>Materiais</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface rounded-full active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Configurações</span>
+</a>
+</nav>
+</div>
+<!-- Bottom CTA -->
+<div class="px-1">
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-on-primary font-label-lg text-label-lg py-3 px-5 rounded-full hover:bg-primary-container active:scale-95 transition-all duration-200 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>Novo Projeto</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Workspace Area (Offset by w-64) -->
+<main class="flex-1 ml-64 min-h-screen p-8 xl:p-10 flex flex-col gap-8">
+<!-- Top Header -->
+<header class="flex flex-wrap items-center justify-between gap-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2.5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">auto_awesome</span>
+              Assistente de Importação
+            </span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight mt-1">Importação de Arquivos</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+            Carregue seu esquema voxel para gerar instruções passo a passo em camadas 3D.
+          </p>
+</div>
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-lowest text-on-surface-variant font-label-lg text-label-lg border border-outline-variant/40 hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">help_outline</span>
+<span>Guia de Formatos</span>
+</button>
+</div>
+</header>
+<!-- Two-Column Workspace: Central Dropzone + Right Preview Panel -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start flex-1">
+<!-- Central Column (7 cols) -->
+<section class="lg:col-span-7 flex flex-col gap-6">
+<!-- Lavender Drag-and-Drop Zone -->
+<div class="relative rounded-lg border-2 border-dashed border-primary-container/50 bg-primary-fixed/25 hover:bg-primary-fixed/35 transition-all duration-200 p-10 xl:p-14 flex flex-col items-center justify-center text-center cursor-pointer group" id="dropzone">
+<input accept=".schematic,.schem,.litematic" class="sr-only" id="file-input" type="file"/>
+<div class="w-20 h-20 rounded-full bg-surface-container-lowest ambient-card flex items-center justify-center mb-6 group-hover:-translate-y-1 transition-transform duration-200">
+<span class="material-symbols-outlined text-[36px] text-primary">cloud_upload</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">
+              Arraste e solte seu arquivo aqui
+            </h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mb-6">
+              Compatível com projetos exportados do Litematica, WorldEdit e MCEdit. Tamanho máximo recomendado de 50 MB.
+            </p>
+<!-- Supported Format Pills -->
+<div class="flex flex-wrap items-center justify-center gap-2.5 mb-7">
+<span class="px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-primary font-label-md text-label-md border border-primary/15 shadow-sm">.litematic</span>
+<span class="px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-primary font-label-md text-label-md border border-primary/15 shadow-sm">.schem</span>
+<span class="px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-primary font-label-md text-label-md border border-primary/15 shadow-sm">.schematic</span>
+</div>
+<button class="inline-flex items-center gap-2 bg-primary text-on-primary font-label-lg text-label-lg px-6 py-3 rounded-full hover:bg-primary-container active:scale-95 transition-all duration-200" id="browse-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">folder_open</span>
+<span>Selecionar Arquivo do Computador</span>
+</button>
+</div>
+<!-- Bento Info Cards: Format Details & Tips -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div class="bg-surface-container-lowest rounded-lg p-5 border border-outline-variant/30 flex flex-col gap-2">
+<div class="w-9 h-9 rounded-full bg-primary-fixed/60 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">layers</span>
+</div>
+<h3 class="font-label-lg text-label-lg text-on-surface">Divisão por Camadas</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Convertemos automaticamente a altura Y em etapas visuais fáceis de seguir.
+              </p>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-5 border border-outline-variant/30 flex flex-col gap-2">
+<div class="w-9 h-9 rounded-full bg-secondary-fixed/70 text-on-secondary-fixed-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">palette</span>
+</div>
+<h3 class="font-label-lg text-label-lg text-on-surface">Lista de Materiais</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Contagem exata de blocos e texturas em português antes de começar.
+              </p>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-5 border border-outline-variant/30 flex flex-col gap-2">
+<div class="w-9 h-9 rounded-full bg-tertiary-fixed/70 text-on-tertiary-fixed-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">bolt</span>
+</div>
+<h3 class="font-label-lg text-label-lg text-on-surface">Pronto em Segundos</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Processamento local rápido para manter seus esquemas seguros.
+              </p>
+</div>
+</div>
+</section>
+<!-- Right Preview Panel (5 cols) -->
+<aside class="lg:col-span-5 bg-surface-container-lowest rounded-lg ambient-card border border-outline-variant/30 p-6 flex flex-col gap-6">
+<!-- Panel Header -->
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Pré-visualização do Arquivo</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[15px]">check_circle</span>
+              Pronto
+            </span>
+</div>
+<!-- 3D Voxel Render Preview -->
+<div class="relative rounded-DEFAULT overflow-hidden bg-surface-container-low border border-outline-variant/20">
+<img alt="Prévia 3D de cottage_cerejeira.litematic" class="w-full h-48 object-cover" data-alt="Isometric 3D voxel architectural render of a cozy cherry blossom cottage with pink sakura leaves, soft cream timber walls, and lavender-tinted glass windows, floating on a clean pastel studio background with soft diffused daylight, calm educational craft aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3jLjyG9Fq-fA43TV2TdnMmk9jWVrB1RHBC_IhjL81-E8zmQGG-xBy0uxjLmWeZhlAm_U8cq_TuOsQIkuJWNcMpwwZ17dy09HSOsh9NDptb07UjvfU_DArgn8x2R5Y2ciEsEcFd6XxLbPxlj6xZ8SCGVJZ2rrE105ah2APQUjQ0pulqKQI4UPq4V_w5SCuJRvWDgc3RKLWMAVVbLocpoJy6VIgYMcWVg_X0l0ue7s"/>
+<div class="absolute bottom-3 left-3 right-3 flex items-center justify-between px-3.5 py-2 rounded-full bg-surface-container-lowest/90 backdrop-blur-md border border-outline-variant/20">
+<span class="font-label-md text-label-md text-on-surface truncate">cottage_cerejeira.litematic</span>
+<span class="font-label-md text-label-md text-primary shrink-0">24×18×22 blocos</span>
+</div>
+</div>
+<!-- Metadata Grid -->
+<div class="grid grid-cols-3 gap-3">
+<div class="bg-surface-container-low rounded-DEFAULT p-3.5 flex flex-col gap-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Dimensões</span>
+<span class="font-label-lg text-label-lg text-on-surface">24×18×22</span>
+</div>
+<div class="bg-surface-container-low rounded-DEFAULT p-3.5 flex flex-col gap-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Camadas</span>
+<span class="font-label-lg text-label-lg text-on-surface">18 níveis</span>
+</div>
+<div class="bg-surface-container-low rounded-DEFAULT p-3.5 flex flex-col gap-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Total</span>
+<span class="font-label-lg text-label-lg text-on-surface">1.428 blocos</span>
+</div>
+</div>
+<!-- Material Preview Chips -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<h3 class="font-label-lg text-label-lg text-on-surface">Prévia de Materiais</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">5 principais</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-lowest border border-primary/15">
+<span class="w-4 h-4 rounded-sm bg-secondary-fixed-dim border border-secondary/30 shrink-0"></span>
+<span class="font-body-sm text-body-sm text-on-surface">Madeira de Cerejeira</span>
+<span class="font-label-md text-label-md text-primary">×384</span>
+</div>
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-lowest border border-primary/15">
+<span class="w-4 h-4 rounded-sm bg-secondary-container border border-secondary/30 shrink-0"></span>
+<span class="font-body-sm text-body-sm text-on-surface">Folhas de Cerejeira</span>
+<span class="font-label-md text-label-md text-primary">×296</span>
+</div>
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-lowest border border-primary/15">
+<span class="w-4 h-4 rounded-sm bg-surface-container-low border border-outline-variant shrink-0"></span>
+<span class="font-body-sm text-body-sm text-on-surface">Concreto Branco</span>
+<span class="font-label-md text-label-md text-primary">×210</span>
+</div>
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-lowest border border-primary/15">
+<span class="w-4 h-4 rounded-sm bg-primary-fixed-dim border border-primary/30 shrink-0"></span>
+<span class="font-body-sm text-body-sm text-on-surface">Vidro Tingido de Roxo</span>
+<span class="font-label-md text-label-md text-primary">×64</span>
+</div>
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-lowest border border-primary/15">
+<span class="w-4 h-4 rounded-sm bg-surface-dim border border-outline/40 shrink-0"></span>
+<span class="font-body-sm text-body-sm text-on-surface">Pedra Lisa</span>
+<span class="font-label-md text-label-md text-primary">×148</span>
+</div>
+</div>
+</div>
+<!-- Primary Action Button -->
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-on-primary font-label-lg text-label-lg py-3.5 px-6 rounded-full hover:bg-primary-container hover:-translate-y-0.5 active:scale-95 transition-all duration-200 shadow-sm mt-1" type="button">
+<span>Gerar Espaço de Construção 3D →</span>
+</button>
+</aside>
+</div>
+</main>
+</div>
+<script>
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('file-input');
+    const browseBtn = document.getElementById('browse-btn');
+
+    browseBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      fileInput.click();
+    });
+
+    dropzone.addEventListener('click', () => {
+      fileInput.click();
+    });
+
+    ['dragenter', 'dragover'].forEach(eventName => {
+      dropzone.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        dropzone.classList.add('dropzone-active', 'bg-primary-fixed/45', 'border-primary');
+      });
+    });
+
+    ['dragleave', 'drop'].forEach(eventName => {
+      dropzone.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dropzone-active', 'bg-primary-fixed/45', 'border-primary');
+      });
+    });
+  </script>
+</body></html>

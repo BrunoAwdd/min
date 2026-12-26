@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Modo Foco — Star Building Assistant</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed-dim": "#ddc57a",
+            "surface": "#faf9fc",
+            "on-primary-container": "#fffbff",
+            "on-background": "#1a1c1e",
+            "primary": "#614ca9",
+            "tertiary-fixed": "#fbe193",
+            "on-error": "#ffffff",
+            "inverse-primary": "#ccbdff",
+            "outline-variant": "#cac4d3",
+            "primary-container": "#7a66c4",
+            "on-error-container": "#93000a",
+            "secondary-fixed": "#ffd7f5",
+            "on-primary": "#ffffff",
+            "on-secondary-fixed": "#370236",
+            "secondary-fixed-dim": "#f7afeb",
+            "on-primary-fixed-variant": "#4c3692",
+            "error": "#ba1a1a",
+            "background": "#faf9fc",
+            "surface-container": "#eeedf0",
+            "on-tertiary-container": "#4e3e00",
+            "on-tertiary-fixed-variant": "#564504",
+            "surface-tint": "#644fac",
+            "on-secondary": "#ffffff",
+            "tertiary": "#6f5d1d",
+            "on-surface-variant": "#484551",
+            "inverse-on-surface": "#f1f0f3",
+            "surface-dim": "#dadadc",
+            "inverse-surface": "#2f3033",
+            "on-secondary-container": "#7b4175",
+            "surface-container-high": "#e8e8eb",
+            "surface-bright": "#faf9fc",
+            "primary-fixed": "#e7deff",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed": "#231b00",
+            "surface-container-highest": "#e3e2e5",
+            "surface-variant": "#e3e2e5",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-container": "#c1aa62",
+            "secondary": "#85497e",
+            "on-primary-fixed": "#1f005f",
+            "outline": "#797582",
+            "on-surface": "#1a1c1e",
+            "surface-container-low": "#f4f3f6",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#6a3264",
+            "secondary-container": "#fdb5f1",
+            "primary-fixed-dim": "#ccbdff"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin-tablet": "2rem",
+            "gutter-desktop": "1.5rem",
+            "margin-desktop": "3rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "label-md": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "body-md": ["DM Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-sm": ["DM Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-lg": ["DM Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "display-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "display": ["48px", { "lineHeight": "56px", "fontWeight": "800" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-sm": ["10px", { "lineHeight": "12px", "fontWeight": "700" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "fontWeight": "600" }],
+            "display-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "800" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .floating-shadow {
+      box-shadow: 0 4px 16px -2px rgba(94, 74, 140, 0.08), 0 12px 32px -4px rgba(94, 74, 140, 0.12);
+    }
+    .ghost-border {
+      border: 1px solid rgba(142, 121, 217, 0.16);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface overflow-hidden select-none w-screen h-screen relative">
+<!-- Full-Screen 3D Viewport -->
+<main class="relative w-full h-full overflow-hidden">
+<img class="w-full h-full object-cover object-center" src="https://lh3.googleusercontent.com/aida/ALJJyrBHVQh6c95_NIEr5AwF4w7_4iWGgRfsgsXBGf3o1wq_kKTOa5WybxvY6uN9nBue6Q90smulXGI4fR0fZnFkw8KiC9Siu0_WXD1x6bUl2ODDNN6Qrk_Ki3GLrDrSCssXciZBYq_uXYbXkBd0wSJxs4aFUxk7P3v1p37L0IGzoTnHBaVCDgztdG95bzT-EexbbevvdUCHssMtva54jeriLUI50EZ-SHOUTYO1s5rI8HgI"/>
+<!-- Subtle Vignette for Floating Control Readability -->
+<div class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-on-surface/15 to-transparent"></div>
+<div class="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-on-surface/15 to-transparent"></div>
+<!-- Top Floating Pill Bar -->
+<header class="absolute top-6 inset-x-6 z-20 flex items-center justify-between pointer-events-none">
+<!-- Left: Project Name & Focus Indicator -->
+<div class="pointer-events-auto flex items-center gap-3 bg-surface-container-lowest/85 backdrop-blur-md px-5 py-2.5 rounded-full floating-shadow ghost-border">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">view_in_ar</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Casa de Carvalho &amp; Pedra</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Modo Foco 3D</span>
+</div>
+</div>
+<!-- Center: Step & Layer Progress Pill -->
+<div class="pointer-events-auto flex items-center gap-4 bg-surface-container-lowest/85 backdrop-blur-md px-6 py-2.5 rounded-full floating-shadow ghost-border">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+          Em andamento
+        </span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Etapa 4 de 12 — Camada 3</span>
+<div class="w-24 h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full w-1/3 bg-primary rounded-full transition-all duration-300"></div>
+</div>
+</div>
+<!-- Right: Exit Focus Mode -->
+<button class="pointer-events-auto flex items-center gap-2 bg-surface-container-lowest/85 backdrop-blur-md hover:bg-surface-container-lowest text-on-surface hover:text-primary px-5 py-2.5 rounded-full floating-shadow ghost-border transition-all duration-200 active:scale-95 font-label-lg text-label-lg" onclick="window.history.back()" type="button">
+<span class="material-symbols-outlined text-[20px]">close_fullscreen</span>
+<span>Sair do Modo Foco</span>
+</button>
+</header>
+<!-- Bottom Floating Playback & Tools Dock -->
+<footer class="absolute bottom-6 inset-x-6 z-20 flex items-center justify-center pointer-events-none">
+<div class="pointer-events-auto flex items-center gap-3 bg-surface-container-lowest/85 backdrop-blur-md px-4 py-2.5 rounded-full floating-shadow ghost-border">
+<!-- Camera & Spatial Tools -->
+<div class="flex items-center gap-1.5 pr-3 border-r border-outline-variant/40">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-all duration-200 active:scale-95" title="Girar Câmera" type="button">
+<span class="material-symbols-outlined text-[20px]">360</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-all duration-200 active:scale-95" title="Centralizar" type="button">
+<span class="material-symbols-outlined text-[20px]">center_focus_strong</span>
+</button>
+<button class="flex items-center gap-1.5 px-3.5 py-2 rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-all duration-200 active:scale-95 font-label-lg text-label-lg" id="btn-medidas" onclick="toggleTool(this)" type="button">
+<span class="material-symbols-outlined text-[18px]">straighten</span>
+<span>Medidas</span>
+</button>
+<button class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-secondary-fixed text-on-secondary-fixed transition-all duration-200 active:scale-95 font-label-lg text-label-lg" id="btn-isolar" onclick="toggleTool(this)" type="button">
+<span class="material-symbols-outlined text-[18px]">layers</span>
+<span>Isolar Camada</span>
+</button>
+</div>
+<!-- Step Navigation -->
+<div class="flex items-center gap-2 pl-1">
+<button class="flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface transition-all duration-200 active:scale-95 font-label-lg text-label-lg" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Anterior</span>
+</button>
+<button class="flex items-center gap-2 px-6 py-2.5 rounded-full bg-primary hover:bg-primary-container text-on-primary transition-all duration-200 active:scale-95 font-label-lg text-label-lg shadow-sm" type="button">
+<span>Concluir Etapa ✓</span>
+</button>
+</div>
+</div>
+</footer>
+</main>
+<script>
+    function toggleTool(el) {
+      const isActive = el.classList.contains('bg-secondary-fixed');
+      if (isActive) {
+        el.classList.remove('bg-secondary-fixed', 'text-on-secondary-fixed');
+        el.classList.add('text-on-surface-variant', 'hover:text-primary', 'hover:bg-surface-container-low');
+      } else {
+        el.classList.remove('text-on-surface-variant', 'hover:text-primary', 'hover:bg-surface-container-low');
+        el.classList.add('bg-secondary-fixed', 'text-on-secondary-fixed');
+      }
+    }
+  </script>
+</body></html>

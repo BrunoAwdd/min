@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Espaço de Construção 3D — Star Building Assistant</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed-dim": "#ddc57a",
+            "surface": "#faf9fc",
+            "on-primary-container": "#fffbff",
+            "on-background": "#1a1c1e",
+            "primary": "#614ca9",
+            "tertiary-fixed": "#fbe193",
+            "on-error": "#ffffff",
+            "inverse-primary": "#ccbdff",
+            "outline-variant": "#cac4d3",
+            "primary-container": "#7a66c4",
+            "on-error-container": "#93000a",
+            "secondary-fixed": "#ffd7f5",
+            "on-primary": "#ffffff",
+            "on-secondary-fixed": "#370236",
+            "secondary-fixed-dim": "#f7afeb",
+            "on-primary-fixed-variant": "#4c3692",
+            "error": "#ba1a1a",
+            "background": "#faf9fc",
+            "surface-container": "#eeedf0",
+            "on-tertiary-container": "#4e3e00",
+            "on-tertiary-fixed-variant": "#564504",
+            "surface-tint": "#644fac",
+            "on-secondary": "#ffffff",
+            "tertiary": "#6f5d1d",
+            "on-surface-variant": "#484551",
+            "inverse-on-surface": "#f1f0f3",
+            "surface-dim": "#dadadc",
+            "inverse-surface": "#2f3033",
+            "on-secondary-container": "#7b4175",
+            "surface-container-high": "#e8e8eb",
+            "surface-bright": "#faf9fc",
+            "primary-fixed": "#e7deff",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed": "#231b00",
+            "surface-container-highest": "#e3e2e5",
+            "surface-variant": "#e3e2e5",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-container": "#c1aa62",
+            "secondary": "#85497e",
+            "on-primary-fixed": "#1f005f",
+            "outline": "#797582",
+            "on-surface": "#1a1c1e",
+            "surface-container-low": "#f4f3f6",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#6a3264",
+            "secondary-container": "#fdb5f1",
+            "primary-fixed-dim": "#ccbdff"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin-tablet": "2rem",
+            "gutter-desktop": "1.5rem",
+            "margin-desktop": "3rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "label-md": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "body-md": ["DM Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-sm": ["DM Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-lg": ["DM Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "display-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "display": ["48px", { "lineHeight": "56px", "fontWeight": "800" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-sm": ["10px", { "lineHeight": "12px", "fontWeight": "700" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "fontWeight": "600" }],
+            "display-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "800" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .ambient-shadow {
+      box-shadow: 0 4px 16px -2px rgba(94, 74, 140, 0.06), 0 12px 32px -4px rgba(94, 74, 140, 0.08);
+    }
+    .ambient-shadow-lg {
+      box-shadow: 0 16px 48px -8px rgba(31, 31, 37, 0.12);
+    }
+    .ghost-border {
+      border: 1px solid rgba(142, 121, 217, 0.16);
+    }
+    .voxel-grid-bg {
+      background-image: radial-gradient(rgba(97, 76, 169, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .sidebar-collapsed {
+      width: 5rem !important;
+    }
+    .sidebar-collapsed .nav-text,
+    .sidebar-collapsed .brand-text,
+    .sidebar-collapsed .cta-text {
+      display: none;
+    }
+    .sidebar-collapsed .nav-item {
+      justify-content: center;
+      padding-left: 0;
+      padding-right: 0;
+    }
+    .sidebar-collapsed .cta-btn {
+      padding-left: 0;
+      padding-right: 0;
+      justify-content: center;
+    }
+    .focus-mode-active #left-sidebar,
+    .focus-mode-active #right-inspector {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased overflow-hidden select-none">
+<div class="flex h-screen w-screen overflow-hidden bg-surface" id="studio-wrapper">
+<!-- Left Collapsible SideNavBar -->
+<aside class="bg-surface-container-low dark:bg-inverse-surface h-screen w-64 rounded-r-lg flex flex-col justify-between px-4 py-6 shrink-0 transition-all duration-300 z-30 relative" id="left-sidebar">
+<!-- Top Brand & Collapse Toggle -->
+<div class="flex flex-col gap-6">
+<div class="flex items-center justify-between px-2">
+<div class="flex items-center gap-3 overflow-hidden">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary shrink-0">
+<span class="material-symbols-outlined">deployed_code</span>
+</div>
+<div class="brand-text flex flex-col">
+<span class="text-headline-sm font-headline-sm font-extrabold text-primary dark:text-inverse-primary leading-tight">Star Building</span>
+<span class="text-label-md font-label-md text-on-surface-variant">Estúdio 3D</span>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-primary transition-all duration-200 active:scale-95 shrink-0" id="toggle-sidebar-btn" title="Recolher barra lateral">
+<span class="material-symbols-outlined text-[20px]" id="toggle-sidebar-icon">chevron_left</span>
+</button>
+</div>
+<!-- Primary CTA -->
+<button class="cta-btn flex items-center justify-center gap-2 w-full bg-primary text-on-primary rounded-full py-3 px-4 font-label-lg text-label-lg hover:bg-on-primary-fixed-variant transition-all duration-200 active:scale-95 ambient-shadow">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span class="cta-text">Novo Projeto</span>
+</button>
+<!-- Navigation Links -->
+<nav aria-label="Navegação Principal" class="flex flex-col gap-1.5">
+<a class="nav-item flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[22px]">folder_open</span>
+<span class="nav-text">Meus Projetos</span>
+</a>
+<a class="nav-item flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[22px]">upload_file</span>
+<span class="nav-text">Importar</span>
+</a>
+<a aria-current="page" class="nav-item flex items-center gap-3 px-4 py-3 rounded-full bg-primary-fixed/60 text-primary dark:text-inverse-primary font-bold hover:bg-primary-fixed/80 transition-all duration-200 active:scale-95 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">view_in_ar</span>
+<span class="nav-text">Espaço 3D</span>
+</a>
+<a class="nav-item flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[22px]">inventory_2</span>
+<span class="nav-text">Materiais</span>
+</a>
+<a class="nav-item flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[22px]">settings</span>
+<span class="nav-text">Configurações</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Builder Profile -->
+<div class="flex items-center gap-3 px-2 py-2 rounded-full hover:bg-surface-container transition-colors cursor-pointer">
+<div aria-label="Avatar do construtor" class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed font-label-lg text-label-lg shrink-0" role="img">
+          LC
+        </div>
+<div class="nav-text flex flex-col overflow-hidden">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Lucas Construtor</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Plano Criador</span>
+</div>
+</div>
+</aside>
+<!-- Central 3D Viewport -->
+<main class="relative flex-1 h-screen bg-surface voxel-grid-bg overflow-hidden flex flex-col justify-between p-5">
+<!-- Top Floating Pill Bar -->
+<header class="relative z-20 flex items-center justify-between gap-4 w-full">
+<!-- Left Project & Step Status Pill -->
+<div class="flex items-center gap-3 bg-surface-container-lowest/95 backdrop-blur-md px-5 py-2.5 rounded-full ambient-shadow ghost-border">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span>
+<h1 class="font-headline-sm text-headline-sm text-on-surface">Casa de Campo em Carvalho</h1>
+</div>
+<span class="h-4 w-px bg-outline-variant"></span>
+<span class="px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md">
+            Etapa 4 de 6
+          </span>
+</div>
+<!-- Center/Right Quick Viewport Actions -->
+<div class="flex items-center gap-2.5">
+<button class="flex items-center gap-2 bg-surface-container-lowest/95 backdrop-blur-md text-on-surface hover:text-primary hover:bg-surface-container-low px-4 py-2.5 rounded-full font-label-lg text-label-lg ambient-shadow ghost-border transition-all duration-200 active:scale-95" id="btn-rotate">
+<span class="material-symbols-outlined text-[20px] text-primary">360</span>
+<span>Girar Câmera</span>
+</button>
+<button class="flex items-center gap-2 bg-secondary-fixed/80 text-on-secondary-fixed hover:bg-secondary-fixed px-4 py-2.5 rounded-full font-label-lg text-label-lg ambient-shadow transition-all duration-200 active:scale-95" id="btn-isolate">
+<span class="material-symbols-outlined text-[20px]">layers</span>
+<span>Isolar Camada</span>
+</button>
+<button class="flex items-center gap-2 bg-primary text-on-primary hover:bg-on-primary-fixed-variant px-5 py-2.5 rounded-full font-label-lg text-label-lg ambient-shadow transition-all duration-200 active:scale-95" id="btn-focus-mode">
+<span class="material-symbols-outlined text-[20px]" id="focus-icon">fullscreen</span>
+<span id="focus-label">Modo Foco (Tela Cheia)</span>
+</button>
+</div>
+</header>
+<!-- 3D Model Canvas Area -->
+<div class="relative flex-1 flex items-center justify-center my-4">
+<!-- Left Floating Tool Rail -->
+<div class="absolute left-0 top-1/2 -translate-y-1/2 z-20 flex flex-col gap-2 bg-surface-container-lowest/95 backdrop-blur-md p-2 rounded-full ambient-shadow ghost-border">
+<button class="w-11 h-11 rounded-full bg-primary-fixed text-primary flex items-center justify-center transition-all duration-200 active:scale-95" title="Modo Órbita">
+<span class="material-symbols-outlined text-[20px]">orbit</span>
+</button>
+<button class="w-11 h-11 rounded-full bg-surface-container-lowest text-primary hover:bg-surface-container-low flex items-center justify-center transition-all duration-200 active:scale-95" title="Subir Camada">
+<span class="material-symbols-outlined text-[20px]">keyboard_arrow_up</span>
+</button>
+<button class="w-11 h-11 rounded-full bg-surface-container-lowest text-primary hover:bg-surface-container-low flex items-center justify-center transition-all duration-200 active:scale-95" title="Descer Camada">
+<span class="material-symbols-outlined text-[20px]">keyboard_arrow_down</span>
+</button>
+<div class="h-px w-6 bg-outline-variant mx-auto my-0.5"></div>
+<button class="w-11 h-11 rounded-full bg-surface-container-lowest text-primary hover:bg-surface-container-low flex items-center justify-center transition-all duration-200 active:scale-95" title="Aproximar Zoom">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+<button class="w-11 h-11 rounded-full bg-surface-container-lowest text-primary hover:bg-surface-container-low flex items-center justify-center transition-all duration-200 active:scale-95" title="Afastar Zoom">
+<span class="material-symbols-outlined text-[20px]">remove</span>
+</button>
+<button class="w-11 h-11 rounded-full bg-surface-container-lowest text-primary hover:bg-surface-container-low flex items-center justify-center transition-all duration-200 active:scale-95" title="Centralizar Modelo">
+<span class="material-symbols-outlined text-[20px]">center_focus_strong</span>
+</button>
+</div>
+<!-- Central Voxel 3D Render Container -->
+<div class="relative w-full max-w-4xl aspect-[16/9] rounded-lg overflow-hidden ambient-shadow-lg ghost-border bg-surface-container-lowest flex items-center justify-center">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrBHVQh6c95_NIEr5AwF4w7_4iWGgRfsgsXBGf3o1wq_kKTOa5WybxvY6uN9nBue6Q90smulXGI4fR0fZnFkw8KiC9Siu0_WXD1x6bUl2ODDNN6Qrk_Ki3GLrDrSCssXciZBYq_uXYbXkBd0wSJxs4aFUxk7P3v1p37L0IGzoTnHBaVCDgztdG95bzT-EexbbevvdUCHssMtva54jeriLUI50EZ-SHOUTYO1s5rI8HgI"/>
+<!-- Floating Holographic Measurement Tag: Width -->
+<div class="absolute top-6 left-8 flex items-center gap-2 bg-surface-container-lowest/90 backdrop-blur-md px-3.5 py-1.5 rounded-full ambient-shadow ghost-border">
+<span class="material-symbols-outlined text-[16px] text-primary">straighten</span>
+<span class="font-label-md text-label-md text-on-surface">Largura: <strong class="text-primary">12 blocos</strong></span>
+</div>
+<!-- Floating Holographic Measurement Tag: Height / Layer -->
+<div class="absolute top-6 right-8 flex items-center gap-2 bg-surface-container-lowest/90 backdrop-blur-md px-3.5 py-1.5 rounded-full ambient-shadow ghost-border">
+<span class="material-symbols-outlined text-[16px] text-primary">height</span>
+<span class="font-label-md text-label-md text-on-surface">Camada Y: <strong class="text-primary">+4 / 8</strong></span>
+</div>
+<!-- Holographic Guide Active Badge -->
+<div class="absolute bottom-5 left-8 flex items-center gap-2 bg-primary/90 backdrop-blur-md text-on-primary px-4 py-2 rounded-full ambient-shadow">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+<span class="font-label-md text-label-md">Guias Holográficas Ativas • Encaixe Magnético</span>
+</div>
+</div>
+</div>
+<!-- Bottom Playback Dock -->
+<footer class="relative z-20 flex items-center justify-center">
+<div class="flex items-center gap-4 bg-surface-container-lowest/95 backdrop-blur-md px-6 py-3 rounded-full ambient-shadow ghost-border">
+<div class="flex items-center gap-1.5">
+<button class="w-9 h-9 rounded-full hover:bg-surface-container-low text-on-surface-variant hover:text-primary flex items-center justify-center transition-all active:scale-95" title="Passo Anterior">
+<span class="material-symbols-outlined text-[20px]">skip_previous</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-primary text-on-primary hover:bg-on-primary-fixed-variant flex items-center justify-center transition-all active:scale-95" id="btn-play-pause" title="Reproduzir Passo a Passo">
+<span class="material-symbols-outlined text-[22px]" id="play-icon">play_arrow</span>
+</button>
+<button class="w-9 h-9 rounded-full hover:bg-surface-container-low text-on-surface-variant hover:text-primary flex items-center justify-center transition-all active:scale-95" title="Próximo Passo">
+<span class="material-symbols-outlined text-[20px]">skip_next</span>
+</button>
+</div>
+<div class="flex items-center gap-3 w-64">
+<span class="font-label-md text-label-md text-on-surface-variant">65%</span>
+<div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full w-[65%] bg-primary rounded-full"></div>
+</div>
+<span class="font-label-md text-label-md text-primary">4/6</span>
+</div>
+<div class="h-5 w-px bg-outline-variant"></div>
+<button class="px-3 py-1 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors">
+            1.0x
+          </button>
+</div>
+</footer>
+</main>
+<!-- Right Inspector Drawer: Etapas da Construção -->
+<aside class="w-[340px] h-screen p-4 pl-0 shrink-0 z-30 flex flex-col" id="right-inspector">
+<div class="flex-1 bg-surface-container-lowest rounded-lg ambient-shadow ghost-border flex flex-col overflow-hidden">
+<!-- Drawer Header -->
+<div class="px-6 pt-6 pb-4 border-b border-surface-container">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Etapas da Construção</h2>
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">4 DE 6</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Clique em uma etapa para focar os blocos no espaço 3D.</p>
+</div>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto px-6 py-4 flex flex-col gap-6">
+<!-- Interactive Checklist -->
+<div class="flex flex-col gap-2.5" id="steps-checklist">
+<!-- Step 1: Completed -->
+<button class="step-item w-full flex items-center justify-between p-3 rounded-DEFAULT bg-surface-container-low hover:bg-surface-container transition-all text-left">
+<div class="flex items-center gap-3">
+<span class="w-6 h-6 rounded-full bg-primary/15 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant line-through">1. Fundação de Pedra</span>
+</div>
+</button>
+<!-- Step 2: Completed -->
+<button class="step-item w-full flex items-center justify-between p-3 rounded-DEFAULT bg-surface-container-low hover:bg-surface-container transition-all text-left">
+<div class="flex items-center gap-3">
+<span class="w-6 h-6 rounded-full bg-primary/15 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant line-through">2. Piso de Carvalho</span>
+</div>
+</button>
+<!-- Step 3: Completed -->
+<button class="step-item w-full flex items-center justify-between p-3 rounded-DEFAULT bg-surface-container-low hover:bg-surface-container transition-all text-left">
+<div class="flex items-center gap-3">
+<span class="w-6 h-6 rounded-full bg-primary/15 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant line-through">3. Pilares Estruturais</span>
+</div>
+</button>
+<!-- Step 4: Active / Highlighted -->
+<button class="step-item w-full flex flex-col gap-2 p-3.5 rounded-DEFAULT bg-primary-fixed/50 border border-primary/30 text-left transition-all">
+<div class="flex items-center justify-between w-full">
+<div class="flex items-center gap-3">
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-md text-label-md shrink-0">4</span>
+<span class="font-label-lg text-label-lg text-on-primary-fixed font-bold">4. Paredes &amp; Janelas</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">Atual</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-primary-fixed-variant pl-9">
+                Posicione as tábuas de carvalho deixando vãos de 2×2 para os vidros roxos.
+              </p>
+</button>
+<!-- Step 5: Upcoming -->
+<button class="step-item w-full flex items-center justify-between p-3 rounded-DEFAULT bg-surface-container-low hover:bg-surface-container transition-all text-left">
+<div class="flex items-center gap-3">
+<span class="w-6 h-6 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-label-md text-label-md shrink-0">5</span>
+<span class="font-label-lg text-label-lg text-on-surface">5. Estrutura do Telhado</span>
+</div>
+</button>
+<!-- Step 6: Upcoming -->
+<button class="step-item w-full flex items-center justify-between p-3 rounded-DEFAULT bg-surface-container-low hover:bg-surface-container transition-all text-left">
+<div class="flex items-center gap-3">
+<span class="w-6 h-6 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-label-md text-label-md shrink-0">6</span>
+<span class="font-label-lg text-label-lg text-on-surface">6. Detalhes &amp; Iluminação</span>
+</div>
+</button>
+</div>
+<!-- Materiais da Etapa Atual -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<h3 class="font-label-lg text-label-lg text-on-surface">Materiais da etapa atual</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">4 tipos</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-lowest ghost-border">
+<span class="w-4 h-4 rounded bg-tertiary-container inline-block"></span>
+<span class="font-body-sm text-body-sm text-on-surface">Tábuas de Carvalho</span>
+<span class="font-label-sm text-label-sm text-primary bg-primary-fixed px-1.5 py-0.5 rounded-full">×48</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-lowest ghost-border">
+<span class="w-4 h-4 rounded bg-outline-variant inline-block"></span>
+<span class="font-body-sm text-body-sm text-on-surface">Tijolos de Pedra</span>
+<span class="font-label-sm text-label-sm text-primary bg-primary-fixed px-1.5 py-0.5 rounded-full">×24</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-lowest ghost-border">
+<span class="w-4 h-4 rounded bg-primary-container inline-block"></span>
+<span class="font-body-sm text-body-sm text-on-surface">Vidro Tingido de Roxo</span>
+<span class="font-label-sm text-label-sm text-primary bg-primary-fixed px-1.5 py-0.5 rounded-full">×12</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-lowest ghost-border">
+<span class="w-4 h-4 rounded bg-tertiary inline-block"></span>
+<span class="font-body-sm text-body-sm text-on-surface">Toras de Carvalho</span>
+<span class="font-label-sm text-label-sm text-primary bg-primary-fixed px-1.5 py-0.5 rounded-full">×8</span>
+</div>
+</div>
+</div>
+<!-- Controles de Camada & Câmera -->
+<div class="flex flex-col gap-3 p-4 rounded-DEFAULT bg-surface-container-low">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface">Camada (Eixo Y)</span>
+<span class="font-label-md text-label-md text-primary" id="layer-value">Camada 4 / 8</span>
+</div>
+<input class="w-full accent-primary cursor-pointer" id="layer-slider" max="8" min="1" type="range" value="4"/>
+<span class="font-label-lg text-label-lg text-on-surface mt-2">Ângulo da Câmera</span>
+<div class="grid grid-cols-3 gap-2">
+<button class="py-1.5 px-2 rounded-full bg-primary text-on-primary font-label-md text-label-md transition-all">Isométrica</button>
+<button class="py-1.5 px-2 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all">Frontal</button>
+<button class="py-1.5 px-2 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-primary font-label-md text-label-md transition-all">Topo</button>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+<script>
+    // Sidebar Collapse Toggle
+    const sidebar = document.getElementById('left-sidebar');
+    const toggleBtn = document.getElementById('toggle-sidebar-btn');
+    const toggleIcon = document.getElementById('toggle-sidebar-icon');
+
+    toggleBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('sidebar-collapsed');
+      toggleIcon.textContent = sidebar.classList.contains('sidebar-collapsed') ? 'chevron_right' : 'chevron_left';
+    });
+
+    // Focus Mode (Fullscreen) Toggle
+    const studioWrapper = document.getElementById('studio-wrapper');
+    const focusBtn = document.getElementById('btn-focus-mode');
+    const focusIcon = document.getElementById('focus-icon');
+    const focusLabel = document.getElementById('focus-label');
+
+    focusBtn.addEventListener('click', () => {
+      studioWrapper.classList.toggle('focus-mode-active');
+      const isFocus = studioWrapper.classList.contains('focus-mode-active');
+      focusIcon.textContent = isFocus ? 'fullscreen_exit' : 'fullscreen';
+      focusLabel.textContent = isFocus ? 'Sair do Modo Foco' : 'Modo Foco (Tela Cheia)';
+    });
+
+    // Layer Slider Update
+    const layerSlider = document.getElementById('layer-slider');
+    const layerValue = document.getElementById('layer-value');
+    layerSlider.addEventListener('input', (e) => {
+      layerValue.textContent = `Camada ${e.target.value} / 8`;
+    });
+
+    // Play/Pause Toggle
+    const playBtn = document.getElementById('btn-play-pause');
+    const playIcon = document.getElementById('play-icon');
+    playBtn.addEventListener('click', () => {
+      playIcon.textContent = playIcon.textContent === 'play_arrow' ? 'pause' : 'play_arrow';
+    });
+  </script>
+</body></html>

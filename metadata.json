@@ -1,0 +1,6 @@
+{
+  "name": "Star Building Assistant",
+  "description": "Assistente 3D de construção passo a passo para projetos voxel com guias em camadas, inventário criativo/survival e modo foco.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

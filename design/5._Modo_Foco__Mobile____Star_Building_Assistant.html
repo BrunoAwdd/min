@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Modo Foco — Star Building Assistant</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed-dim": "#ddc57a",
+            "surface": "#faf9fc",
+            "on-primary-container": "#fffbff",
+            "on-background": "#1a1c1e",
+            "primary": "#614ca9",
+            "tertiary-fixed": "#fbe193",
+            "on-error": "#ffffff",
+            "inverse-primary": "#ccbdff",
+            "outline-variant": "#cac4d3",
+            "primary-container": "#7a66c4",
+            "on-error-container": "#93000a",
+            "secondary-fixed": "#ffd7f5",
+            "on-primary": "#ffffff",
+            "on-secondary-fixed": "#370236",
+            "secondary-fixed-dim": "#f7afeb",
+            "on-primary-fixed-variant": "#4c3692",
+            "error": "#ba1a1a",
+            "background": "#faf9fc",
+            "surface-container": "#eeedf0",
+            "on-tertiary-container": "#4e3e00",
+            "on-tertiary-fixed-variant": "#564504",
+            "surface-tint": "#644fac",
+            "on-secondary": "#ffffff",
+            "tertiary": "#6f5d1d",
+            "on-surface-variant": "#484551",
+            "inverse-on-surface": "#f1f0f3",
+            "surface-dim": "#dadadc",
+            "inverse-surface": "#2f3033",
+            "on-secondary-container": "#7b4175",
+            "surface-container-high": "#e8e8eb",
+            "surface-bright": "#faf9fc",
+            "primary-fixed": "#e7deff",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed": "#231b00",
+            "surface-container-highest": "#e3e2e5",
+            "surface-variant": "#e3e2e5",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-container": "#c1aa62",
+            "secondary": "#85497e",
+            "on-primary-fixed": "#1f005f",
+            "outline": "#797582",
+            "on-surface": "#1a1c1e",
+            "surface-container-low": "#f4f3f6",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#6a3264",
+            "secondary-container": "#fdb5f1",
+            "primary-fixed-dim": "#ccbdff"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin-tablet": "2rem",
+            "gutter-desktop": "1.5rem",
+            "margin-desktop": "3rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "label-md": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "body-md": ["DM Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-sm": ["DM Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-lg": ["DM Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "display-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "display": ["48px", { "lineHeight": "56px", "fontWeight": "800" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-sm": ["10px", { "lineHeight": "12px", "fontWeight": "700" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "fontWeight": "600" }],
+            "display-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "800" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      user-select: none;
+    }
+    .ambient-shadow {
+      box-shadow: 0 4px 16px -2px rgba(97, 76, 169, 0.08), 0 12px 32px -4px rgba(97, 76, 169, 0.12);
+    }
+    .ambient-shadow-lg {
+      box-shadow: 0 16px 48px -8px rgba(26, 28, 30, 0.14);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased overflow-hidden select-none">
+<!-- Full-Screen Mobile Focus Mode Container -->
+<main class="relative w-full h-[100dvh] flex flex-col justify-between overflow-hidden bg-surface-container-low">
+<!-- 3D Viewport Canvas (Full Screen) -->
+<div class="absolute inset-0 w-full h-full flex items-center justify-center bg-surface-container-low">
+<img class="w-full h-full object-cover object-center transition-transform duration-500" id="viewport-image" src="https://lh3.googleusercontent.com/aida/ALJJyrBHVQh6c95_NIEr5AwF4w7_4iWGgRfsgsXBGf3o1wq_kKTOa5WybxvY6uN9nBue6Q90smulXGI4fR0fZnFkw8KiC9Siu0_WXD1x6bUl2ODDNN6Qrk_Ki3GLrDrSCssXciZBYq_uXYbXkBd0wSJxs4aFUxk7P3v1p37L0IGzoTnHBaVCDgztdG95bzT-EexbbevvdUCHssMtva54jeriLUI50EZ-SHOUTYO1s5rI8HgI"/>
+<!-- Subtle top & bottom gradient scrims for legibility of floating bars -->
+<div class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-surface/75 via-surface/30 to-transparent"></div>
+<div class="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-surface/90 via-surface/45 to-transparent"></div>
+</div>
+<!-- Top Minimalist Floating Bar -->
+<header class="relative z-20 w-full px-margin pt-space-md flex items-center justify-between gap-space-sm">
+<!-- Discreet "Sair" Button -->
+<button aria-label="Sair do Modo Foco" class="flex items-center gap-space-xs bg-surface-container-lowest/90 backdrop-blur-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest px-space-md py-space-sm rounded-full ambient-shadow active:scale-95 transition-all duration-200 border border-outline-variant/30" onclick="window.history.back()" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="close">close</span>
+<span class="font-label-md text-label-md">Sair</span>
+</button>
+<!-- Compact Step Pill Indicator -->
+<div class="flex items-center gap-space-xs bg-surface-container-lowest/90 backdrop-blur-md px-space-md py-space-sm rounded-full ambient-shadow border border-outline-variant/30">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-md text-label-md text-on-surface" id="step-counter">Etapa 4 de 12</span>
+<span class="font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed px-space-sm py-0.5 rounded-full">Camada 3</span>
+</div>
+<!-- Tools Menu Trigger -->
+<div class="relative">
+<button aria-expanded="false" aria-label="Menu de ferramentas" class="w-10 h-10 flex items-center justify-center bg-surface-container-lowest/90 backdrop-blur-md text-primary hover:bg-primary-fixed/60 rounded-full ambient-shadow active:scale-95 transition-all duration-200 border border-outline-variant/30" id="tools-toggle-btn" onclick="toggleToolsMenu()" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="tune">tune</span>
+</button>
+<!-- Floating Tools Popover Menu -->
+<div class="hidden absolute right-0 mt-space-sm w-56 bg-surface-container-lowest rounded-lg p-space-sm ambient-shadow-lg border border-outline-variant/30 z-30 origin-top-right transition-all duration-200" id="tools-menu">
+<div class="px-space-sm py-space-xs mb-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Ferramentas da Cena</span>
+</div>
+<!-- Toggle: Medidas -->
+<button class="w-full flex items-center justify-between px-space-sm py-space-sm rounded-DEFAULT hover:bg-surface-container-low transition-colors" onclick="toggleOption('medidas')" type="button">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-primary" data-icon="straighten">straighten</span>
+<span class="font-body-md text-body-md text-on-surface">Medidas</span>
+</div>
+<span class="w-9 h-5 flex items-center bg-primary rounded-full p-0.5 transition-colors" id="badge-medidas">
+<span class="w-4 h-4 bg-on-primary rounded-full translate-x-4 transition-transform"></span>
+</span>
+</button>
+<!-- Toggle: Ocultar telhado -->
+<button class="w-full flex items-center justify-between px-space-sm py-space-sm rounded-DEFAULT hover:bg-surface-container-low transition-colors" onclick="toggleOption('telhado')" type="button">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant" data-icon="roofing">roofing</span>
+<span class="font-body-md text-body-md text-on-surface">Ocultar telhado</span>
+</div>
+<span class="w-9 h-5 flex items-center bg-surface-container-highest rounded-full p-0.5 transition-colors" id="badge-telhado">
+<span class="w-4 h-4 bg-surface-container-lowest rounded-full translate-x-0 transition-transform"></span>
+</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Floating Current Step Material Chip (Non-intrusive, glanceable from desk) -->
+<div class="relative z-10 px-margin mt-auto mb-space-md flex justify-center pointer-events-none">
+<div class="pointer-events-auto inline-flex items-center gap-space-sm bg-surface-container-lowest/90 backdrop-blur-md px-space-md py-space-xs rounded-full ambient-shadow border border-outline-variant/30">
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="deployed_code">deployed_code</span>
+<span class="font-body-md text-body-md text-on-surface" id="step-material-label">Tábuas de Carvalho</span>
+<span class="font-label-md text-label-md bg-primary-fixed text-on-primary-fixed px-space-sm py-0.5 rounded-full" id="step-material-count">×18</span>
+</div>
+</div>
+<!-- Tactile Bottom Action Bar (No BottomNavBar) -->
+<footer class="relative z-20 w-full px-margin pb-space-lg pt-space-xs">
+<div class="w-full flex items-center gap-space-sm">
+<!-- Large "Anterior" Button -->
+<button class="flex-1 h-14 flex items-center justify-center gap-space-xs bg-surface-container-lowest text-on-surface hover:bg-surface-container-low rounded-full ambient-shadow active:scale-95 transition-all duration-200 border border-outline-variant/40" id="btn-prev" onclick="changeStep(-1)" type="button">
+<span class="material-symbols-outlined text-[22px] text-on-surface-variant" data-icon="arrow_back">arrow_back</span>
+<span class="font-label-lg text-label-lg">Anterior</span>
+</button>
+<!-- Large "Concluir Etapa ✓" Primary Button -->
+<button class="flex-[1.6] h-14 flex items-center justify-center gap-space-sm bg-primary text-on-primary hover:bg-primary-container rounded-full ambient-shadow active:scale-95 transition-all duration-200" id="btn-next" onclick="changeStep(1)" type="button">
+<span class="font-label-lg text-label-lg">Concluir Etapa ✓</span>
+</button>
+</div>
+</footer>
+</main>
+<script>
+    let currentStep = 4;
+    const totalSteps = 12;
+    const stepsData = [
+      { layer: 1, name: "Tijolos de Pedra", count: "×24" },
+      { layer: 2, name: "Pilares de Carvalho", count: "×12" },
+      { layer: 3, name: "Vigas de Sustentação", count: "×16" },
+      { layer: 3, name: "Tábuas de Carvalho", count: "×18" },
+      { layer: 4, name: "Vidro Tingido de Roxo", count: "×8" },
+      { layer: 4, name: "Escadas de Carvalho", count: "×14" }
+    ];
+
+    const state = {
+      medidas: true,
+      telhado: false
+    };
+
+    function toggleToolsMenu() {
+      const menu = document.getElementById('tools-menu');
+      const btn = document.getElementById('tools-toggle-btn');
+      const isHidden = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+    }
+
+    function toggleOption(key) {
+      state[key] = !state[key];
+      const badge = document.getElementById(`badge-${key}`);
+      const knob = badge.querySelector('span');
+
+      if (state[key]) {
+        badge.classList.remove('bg-surface-container-highest');
+        badge.classList.add('bg-primary');
+        knob.classList.remove('translate-x-0', 'bg-surface-container-lowest');
+        knob.classList.add('translate-x-4', 'bg-on-primary');
+      } else {
+        badge.classList.remove('bg-primary');
+        badge.classList.add('bg-surface-container-highest');
+        knob.classList.remove('translate-x-4', 'bg-on-primary');
+        knob.classList.add('translate-x-0', 'bg-surface-container-lowest');
+      }
+    }
+
+    function changeStep(delta) {
+      const next = Math.min(totalSteps, Math.max(1, currentStep + delta));
+      if (next === currentStep) return;
+      currentStep = next;
+
+      document.getElementById('step-counter').textContent = `Etapa ${currentStep} de ${totalSteps}`;
+      const info = stepsData[(currentStep - 1) % stepsData.length];
+      document.getElementById('step-material-label').textContent = info.name;
+      document.getElementById('step-material-count').textContent = info.count;
+    }
+
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('tools-menu');
+      const btn = document.getElementById('tools-toggle-btn');
+      if (!menu.classList.contains('hidden') && !menu.contains(e.target) && !btn.contains(e.target)) {
+        menu.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  </script>
+</body></html>

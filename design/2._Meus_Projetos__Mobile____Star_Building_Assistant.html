@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Meus Projetos - Star Building Assistant</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed-dim": "#ddc57a",
+            "surface": "#faf9fc",
+            "on-primary-container": "#fffbff",
+            "on-background": "#1a1c1e",
+            "primary": "#614ca9",
+            "tertiary-fixed": "#fbe193",
+            "on-error": "#ffffff",
+            "inverse-primary": "#ccbdff",
+            "outline-variant": "#cac4d3",
+            "primary-container": "#7a66c4",
+            "on-error-container": "#93000a",
+            "secondary-fixed": "#ffd7f5",
+            "on-primary": "#ffffff",
+            "on-secondary-fixed": "#370236",
+            "secondary-fixed-dim": "#f7afeb",
+            "on-primary-fixed-variant": "#4c3692",
+            "error": "#ba1a1a",
+            "background": "#faf9fc",
+            "surface-container": "#eeedf0",
+            "on-tertiary-container": "#4e3e00",
+            "on-tertiary-fixed-variant": "#564504",
+            "surface-tint": "#644fac",
+            "on-secondary": "#ffffff",
+            "tertiary": "#6f5d1d",
+            "on-surface-variant": "#484551",
+            "inverse-on-surface": "#f1f0f3",
+            "surface-dim": "#dadadc",
+            "inverse-surface": "#2f3033",
+            "on-secondary-container": "#7b4175",
+            "surface-container-high": "#e8e8eb",
+            "surface-bright": "#faf9fc",
+            "primary-fixed": "#e7deff",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed": "#231b00",
+            "surface-container-highest": "#e3e2e5",
+            "surface-variant": "#e3e2e5",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-container": "#c1aa62",
+            "secondary": "#85497e",
+            "on-primary-fixed": "#1f005f",
+            "outline": "#797582",
+            "on-surface": "#1a1c1e",
+            "surface-container-low": "#f4f3f6",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#6a3264",
+            "secondary-container": "#fdb5f1",
+            "primary-fixed-dim": "#ccbdff"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin-tablet": "2rem",
+            "gutter-desktop": "1.5rem",
+            "margin-desktop": "3rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "label-md": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "body-md": ["DM Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-sm": ["DM Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-lg": ["DM Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "display-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "display": ["48px", { "lineHeight": "56px", "fontWeight": "800" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-sm": ["10px", { "lineHeight": "12px", "fontWeight": "700" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "fontWeight": "600" }],
+            "display-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "800" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .ambient-card-shadow {
+      box-shadow: 0 4px 16px -2px rgba(94, 74, 140, 0.06), 0 12px 32px -4px rgba(94, 74, 140, 0.08);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen pb-28">
+<!-- TopAppBar (Shared Component) -->
+<header class="sticky top-0 z-40 docked full-width top-0 bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none flex justify-between items-center w-full px-margin py-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="view_in_ar">view_in_ar</span>
+</div>
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight text-primary dark:text-inverse-primary">Star Building Assistant</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button aria-label="Adicionar" class="w-10 h-10 rounded-full flex items-center justify-center text-primary dark:text-inverse-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-md mx-auto px-margin pt-space-lg space-y-space-lg">
+<!-- Page Title, Language Selector & + Importar -->
+<section class="flex items-center justify-between gap-space-sm">
+<div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface tracking-tight">Meus Projetos</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">3 plantas arquitetônicas salvas</p>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="inline-flex items-center gap-1 bg-surface-container-lowest text-on-surface-variant px-3 py-2 rounded-full font-label-md text-label-md ambient-card-shadow active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="language">language</span>
+<span>PT-BR</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="expand_more">expand_more</span>
+</button>
+<button class="inline-flex items-center gap-1.5 bg-primary text-on-primary px-4 py-2 rounded-full font-label-md text-label-md shadow-sm hover:bg-primary-container active:scale-95 transition-all duration-200" type="button">
+<span>+ Importar</span>
+</button>
+</div>
+</section>
+<!-- Search Bar & Filter Chips -->
+<section class="space-y-space-md">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-[20px]" data-icon="search">search</span>
+<input class="w-full pl-11 pr-4 py-3 rounded-full bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-md text-body-md border-0 ambient-card-shadow focus:outline-none focus:ring-2 focus:ring-primary/30 transition-all" id="project-search" placeholder="Buscar projetos ou blocos..." type="search"/>
+</div>
+<div aria-label="Filtrar projetos" class="flex items-center gap-space-sm overflow-x-auto no-scrollbar pb-1" role="tablist">
+<button class="filter-chip shrink-0 px-4 py-2 rounded-full font-label-md text-label-md bg-primary text-on-primary shadow-sm active:scale-95 transition-all duration-200" data-filter="todos" type="button">
+          Todos
+        </button>
+<button class="filter-chip shrink-0 px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high active:scale-95 transition-all duration-200" data-filter="andamento" type="button">
+          Em andamento
+        </button>
+<button class="filter-chip shrink-0 px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high active:scale-95 transition-all duration-200" data-filter="concluidos" type="button">
+          Concluídos
+        </button>
+</div>
+</section>
+<!-- Vertical List of Project Cards -->
+<section class="space-y-space-md" id="projects-list">
+<!-- Card 1: Cottage de Cerejeira (65%, 1.420 blocos) -->
+<article class="project-card bg-surface-container-lowest rounded-lg p-space-md ambient-card-shadow flex flex-col gap-space-md" data-status="andamento" data-title="cottage de cerejeira">
+<div class="flex gap-space-md items-start">
+<div class="relative w-24 h-24 rounded-DEFAULT overflow-hidden shrink-0 bg-primary-fixed/40">
+<img class="w-full h-full object-cover" data-alt="Isometric 3D voxel rendering of a cozy cherry blossom cottage with pastel pink voxel leaves, cream stone walls, and a lavender-tinted roof. Soft studio lighting on a clean light-mode background with gentle ambient lavender shadows, matching a calm architectural craft aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAY999Y8ABfS7fXr1SU6IPyQIgPIbF3N-HwhZNDBoGd8BWXg0zCAEDpbksCNoBitQQNiB0RkXqx0Nh8J3XxuQqgEqU0VhQ6P73OvM-aJl9Gn3efM6q8h-MAYxWO09S44qkI_or2bdx-lejEOldQ85XR-6IwahG4bhPRuLOBTevZcER8kOXDxDb5lfKc9qZFyCZ5NXBUJIQCF2e4a9-qLABLV91CIIvGKkWk6boJAS8"/>
+<span class="absolute top-1.5 left-1.5 bg-surface-container-lowest/90 backdrop-blur-sm text-primary px-2 py-0.5 rounded-full font-label-sm text-label-sm">
+              Camada 14/22
+            </span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Cottage de Cerejeira</h2>
+</div>
+<div class="flex items-center gap-1.5 mt-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="deployed_code">deployed_code</span>
+<span class="font-body-sm text-body-sm font-medium">1.420 blocos</span>
+</div>
+<div class="mt-3">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Progresso</span>
+<span class="font-label-md text-label-md text-primary">65%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full rounded-full bg-primary transition-all duration-500" style="width: 65%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="inline-flex items-center gap-1 bg-tertiary-fixed/60 text-on-tertiary-fixed-variant px-3 py-1 rounded-full font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span>
+            Em andamento
+          </span>
+<button class="inline-flex items-center gap-1.5 bg-primary text-on-primary px-5 py-2 rounded-full font-label-md text-label-md hover:bg-primary-container active:scale-95 transition-all duration-200" type="button">
+<span>Continuar</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</article>
+<!-- Card 2: Torre do Mago (100%) -->
+<article class="project-card bg-surface-container-lowest rounded-lg p-space-md ambient-card-shadow flex flex-col gap-space-md" data-status="concluidos" data-title="torre do mago">
+<div class="flex gap-space-md items-start">
+<div class="relative w-24 h-24 rounded-DEFAULT overflow-hidden shrink-0 bg-primary-fixed/40">
+<img class="w-full h-full object-cover" data-alt="Isometric 3D voxel rendering of a whimsical wizard tower built with purple tinted glass, dark slate voxel bricks, and glowing golden lantern accents. Soft pastel studio lighting on a clean light-mode background with subtle lavender shadows, matching a calm architectural craft aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQmOs-2TJnjlglLdwgHejp3jZTqrMWwJ8RVPGcfPXJ1_SN_6J8fUz5Nb6xgosEA0w23NKKzabIkA-fi8e7be6mhv4gwsYeUgzmby0Bi_OUs-Vo4YX71MUnHsJRopSi4As8OpFC4Q5JaEoX9wUvfe-AmIKbaB9819w76OKsdfdpQcppwTb-lvuSOOFgncxZQ4F9mQdlXJKGlZrjdJDerhFREPHEYdmNufN4MhX6vQY"/>
+<span class="absolute top-1.5 left-1.5 bg-tertiary-fixed text-on-tertiary-fixed px-2 py-0.5 rounded-full font-label-sm text-label-sm flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+              100%
+            </span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Torre do Mago</h2>
+</div>
+<div class="flex items-center gap-1.5 mt-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="deployed_code">deployed_code</span>
+<span class="font-body-sm text-body-sm font-medium">2.840 blocos</span>
+</div>
+<div class="mt-3">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Progresso</span>
+<span class="font-label-md text-label-md text-tertiary">100%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full rounded-full bg-tertiary-container transition-all duration-500" style="width: 100%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="inline-flex items-center gap-1 bg-secondary-fixed text-on-secondary-fixed-variant px-3 py-1 rounded-full font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]" data-icon="verified">verified</span>
+            Concluído
+          </span>
+<button class="inline-flex items-center gap-1.5 bg-primary text-on-primary px-5 py-2 rounded-full font-label-md text-label-md hover:bg-primary-container active:scale-95 transition-all duration-200" type="button">
+<span>Continuar</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</article>
+<!-- Card 3: Ponte Medieval (20%) -->
+<article class="project-card bg-surface-container-lowest rounded-lg p-space-md ambient-card-shadow flex flex-col gap-space-md" data-status="andamento" data-title="ponte medieval">
+<div class="flex gap-space-md items-start">
+<div class="relative w-24 h-24 rounded-DEFAULT overflow-hidden shrink-0 bg-primary-fixed/40">
+<img class="w-full h-full object-cover" data-alt="Isometric 3D voxel rendering of an arched medieval stone bridge with warm oak wood railings and mossy cobblestone pillars over calm pastel blue voxel water. Soft studio lighting on a clean light-mode background with gentle lavender shadows, matching a calm architectural craft aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0SynCs4KBXKpd-8o9VEianeDIGGAFA6bdhNV4mx_nwuPhW7lGqx9SGriZaKecdLsMn55VtDssspnss9fu8hA-Y6dtLROscn9mK4sS3fcH8eocxQ1jaE5IiIs2ANIPClIzQ7MfMn9KXSdCe1LkTqaZ5wSIJ7bZFodq2yRyC-UUTt0UnPl2spwIHhkiEOjLsq9IIe7qV2qkjwZo1YvEeYdTiOnoN4GAkySm_hiXqfA"/>
+<span class="absolute top-1.5 left-1.5 bg-surface-container-lowest/90 backdrop-blur-sm text-primary px-2 py-0.5 rounded-full font-label-sm text-label-sm">
+              Camada 3/15
+            </span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-start justify-between gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Ponte Medieval</h2>
+</div>
+<div class="flex items-center gap-1.5 mt-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="deployed_code">deployed_code</span>
+<span class="font-body-sm text-body-sm font-medium">960 blocos</span>
+</div>
+<div class="mt-3">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Progresso</span>
+<span class="font-label-md text-label-md text-primary">20%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full rounded-full bg-primary transition-all duration-500" style="width: 20%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="inline-flex items-center gap-1 bg-tertiary-fixed/60 text-on-tertiary-fixed-variant px-3 py-1 rounded-full font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span>
+            Em andamento
+          </span>
+<button class="inline-flex items-center gap-1.5 bg-primary text-on-primary px-5 py-2 rounded-full font-label-md text-label-md hover:bg-primary-container active:scale-95 transition-all duration-200" type="button">
+<span>Continuar</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</article>
+</section>
+</main>
+<!-- BottomNavBar (Shared Component) -->
+<nav aria-label="Navegação principal" class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-space-sm py-space-xs bg-surface-container-lowest dark:bg-inverse-surface shadow-md dark:shadow-none rounded-t-lg">
+<a class="flex flex-col items-center justify-center bg-primary-fixed dark:bg-primary text-on-primary-fixed dark:text-on-primary rounded-full px-space-md py-space-xs active:scale-95 transition-all duration-200" href="#projetos">
+<span class="material-symbols-outlined text-[22px]" data-icon="folder_special" data-weight="fill" style="font-variation-settings: 'FILL' 1;">folder_special</span>
+<span class="font-label-sm text-label-sm mt-0.5">Projetos</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-space-md py-space-xs hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface rounded-full active:scale-95 transition-all duration-200" href="#espaco-3d">
+<span class="material-symbols-outlined text-[22px]" data-icon="view_in_ar">view_in_ar</span>
+<span class="font-label-sm text-label-sm mt-0.5">Espaço 3D</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-space-md py-space-xs hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface rounded-full active:scale-95 transition-all duration-200" href="#materiais">
+<span class="material-symbols-outlined text-[22px]" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-sm text-label-sm mt-0.5">Materiais</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-space-md py-space-xs hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface rounded-full active:scale-95 transition-all duration-200" href="#ajustes">
+<span class="material-symbols-outlined text-[22px]" data-icon="settings">settings</span>
+<span class="font-label-sm text-label-sm mt-0.5">Ajustes</span>
+</a>
+</nav>
+<script>
+    const filterChips = document.querySelectorAll('.filter-chip');
+    const projectCards = document.querySelectorAll('.project-card');
+    const searchInput = document.getElementById('project-search');
+    let currentFilter = 'todos';
+
+    function updateCards() {
+      const query = searchInput.value.trim().toLowerCase();
+      projectCards.forEach(card => {
+        const status = card.dataset.status;
+        const title = card.dataset.title;
+        const matchesFilter = currentFilter === 'todos' || status === currentFilter;
+        const matchesSearch = title.includes(query);
+        card.style.display = (matchesFilter && matchesSearch) ? 'flex' : 'none';
+      });
+    }
+
+    filterChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        currentFilter = chip.dataset.filter;
+        filterChips.forEach(c => {
+          c.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+          c.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+        });
+        chip.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+        chip.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+        updateCards();
+      });
+    });
+
+    searchInput.addEventListener('input', updateCards);
+  </script>
+</body></html>

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inventário de Materiais — Modo Survival | Star Building Assistant</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed-dim": "#ddc57a",
+            "surface": "#faf9fc",
+            "on-primary-container": "#fffbff",
+            "on-background": "#1a1c1e",
+            "primary": "#614ca9",
+            "tertiary-fixed": "#fbe193",
+            "on-error": "#ffffff",
+            "inverse-primary": "#ccbdff",
+            "outline-variant": "#cac4d3",
+            "primary-container": "#7a66c4",
+            "on-error-container": "#93000a",
+            "secondary-fixed": "#ffd7f5",
+            "on-primary": "#ffffff",
+            "on-secondary-fixed": "#370236",
+            "secondary-fixed-dim": "#f7afeb",
+            "on-primary-fixed-variant": "#4c3692",
+            "error": "#ba1a1a",
+            "background": "#faf9fc",
+            "surface-container": "#eeedf0",
+            "on-tertiary-container": "#4e3e00",
+            "on-tertiary-fixed-variant": "#564504",
+            "surface-tint": "#644fac",
+            "on-secondary": "#ffffff",
+            "tertiary": "#6f5d1d",
+            "on-surface-variant": "#484551",
+            "inverse-on-surface": "#f1f0f3",
+            "surface-dim": "#dadadc",
+            "inverse-surface": "#2f3033",
+            "on-secondary-container": "#7b4175",
+            "surface-container-high": "#e8e8eb",
+            "surface-bright": "#faf9fc",
+            "primary-fixed": "#e7deff",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed": "#231b00",
+            "surface-container-highest": "#e3e2e5",
+            "surface-variant": "#e3e2e5",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-container": "#c1aa62",
+            "secondary": "#85497e",
+            "on-primary-fixed": "#1f005f",
+            "outline": "#797582",
+            "on-surface": "#1a1c1e",
+            "surface-container-low": "#f4f3f6",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#6a3264",
+            "secondary-container": "#fdb5f1",
+            "primary-fixed-dim": "#ccbdff"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin-tablet": "2rem",
+            "gutter-desktop": "1.5rem",
+            "margin-desktop": "3rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "label-md": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "body-md": ["DM Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-sm": ["DM Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-lg": ["DM Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "display-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "display": ["48px", { "lineHeight": "56px", "fontWeight": "800" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-sm": ["10px", { "lineHeight": "12px", "fontWeight": "700" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "fontWeight": "600" }],
+            "display-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "800" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .ambient-shadow {
+      box-shadow: 0 4px 16px -2px rgba(94, 74, 140, 0.06), 0 12px 32px -4px rgba(94, 74, 140, 0.08);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 docked full-width bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center w-full px-margin py-space-sm">
+<div class="flex items-center gap-space-sm">
+<button aria-label="Visualização 3D" class="w-10 h-10 rounded-full flex items-center justify-center text-primary dark:text-inverse-primary hover:bg-surface-container-low active:scale-95 transition-all duration-200" data-icon="view_in_ar" type="button">
+<span class="material-symbols-outlined">view_in_ar</span>
+</button>
+<h1 class="text-headline-sm font-headline-sm font-extrabold tracking-tight text-primary dark:text-inverse-primary">
+          Star Building Assistant
+        </h1>
+</div>
+<button aria-label="Adicionar material" class="w-10 h-10 rounded-full flex items-center justify-center text-primary dark:text-inverse-primary hover:bg-surface-container-low active:scale-95 transition-all duration-200" data-icon="add" type="button">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</header>
+<main class="px-margin pt-space-md space-y-space-lg max-w-md mx-auto">
+<!-- Título da Tela & Seletor de Modo -->
+<section class="space-y-space-md">
+<div>
+<span class="font-label-sm text-label-sm text-primary bg-primary-fixed px-space-sm py-space-xs rounded-full inline-block mb-space-xs">
+          Projeto: Torre do Observatório
+        </span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface tracking-tight">
+          Inventário de Materiais
+        </h2>
+</div>
+<!-- Seletor de Modo (Survival ativo) -->
+<div class="bg-surface-container-low p-1.5 rounded-full flex items-center gap-1">
+<button class="flex-1 py-2.5 px-4 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-lg text-label-lg flex items-center justify-center gap-1.5 shadow-sm transition-all duration-200" id="mode-survival" type="button">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">eco</span>
+<span>Modo Survival</span>
+</button>
+<button class="flex-1 py-2.5 px-4 rounded-full text-on-surface-variant font-label-lg text-label-lg flex items-center justify-center gap-1.5 hover:bg-surface-container transition-all duration-200" id="mode-creative" type="button">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+<span>Criativo</span>
+</button>
+</div>
+</section>
+<!-- Resumo de Progresso de Coleta -->
+<section class="bg-surface-container-lowest rounded-lg p-space-md ambient-shadow space-y-space-sm">
+<div class="flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Progresso de coleta</p>
+<p class="font-headline-md text-headline-md text-on-surface mt-0.5">
+<span id="overall-percent">68%</span> <span class="font-body-md text-body-md text-on-surface-variant">coletado</span>
+</p>
+</div>
+<div class="text-right">
+<span class="inline-flex items-center gap-1 bg-primary-fixed text-on-primary-fixed font-label-md text-label-md px-3 py-1 rounded-full">
+<span class="material-symbols-outlined text-[16px]">inventory_2</span>
+<span id="overall-blocks">384 / 564 blocos</span>
+</span>
+</div>
+</div>
+<!-- Barra de Progresso -->
+<div class="w-full h-3 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-300" id="overall-bar" style="width: 68%;"></div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Divisão automática em stacks de 64</span>
+<span class="font-label-md text-label-md text-primary" id="remaining-summary">Faltam 180</span>
+</div>
+</section>
+<!-- Busca Rápida -->
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full pl-11 pr-4 py-3 bg-surface-container-lowest rounded-full border border-outline-variant/40 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary/30 transition-all" id="search-input" placeholder="Buscar bloco ou material..." type="text"/>
+</div>
+<!-- Lista de Materiais -->
+<section class="space-y-space-sm" id="materials-list">
+<!-- Item 1: Concreto Branco (Parcialmente coletado) -->
+<article class="material-card bg-surface-container-lowest rounded-lg p-space-md ambient-shadow transition-all duration-200" data-collected="128" data-name="concreto branco" data-total="192">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<input class="item-checkbox w-5 h-5 rounded border-outline text-primary focus:ring-primary/30 cursor-pointer" type="checkbox"/>
+<div class="w-10 h-10 rounded-DEFAULT bg-surface-container-low flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">deployed_code</span>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface item-title">Concreto Branco</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Total: <span class="font-semibold text-on-surface">192</span> · Restante: <span class="item-remaining font-semibold text-primary">64</span>
+</p>
+</div>
+</div>
+<span class="item-stack-badge bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm px-2.5 py-1 rounded-full shrink-0">
+            2 stacks + 0
+          </span>
+</div>
+<div class="mt-space-sm pt-space-sm border-t border-surface-container flex items-center justify-between">
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+            Coletado: <span class="item-collected font-label-lg text-label-lg text-on-surface">128</span>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Diminuir quantidade" class="btn-minus w-9 h-9 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface flex items-center justify-center active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<button aria-label="Aumentar quantidade" class="btn-plus w-9 h-9 rounded-full bg-primary text-on-primary hover:bg-primary-container flex items-center justify-center active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Item 2: Vidro Tingido de Roxo (Completo) -->
+<article class="material-card bg-surface-container-lowest rounded-lg p-space-md ambient-shadow transition-all duration-200 opacity-80" data-collected="64" data-name="vidro tingido de roxo" data-total="64">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<input checked="" class="item-checkbox w-5 h-5 rounded border-outline text-primary focus:ring-primary/30 cursor-pointer" type="checkbox"/>
+<div class="w-10 h-10 rounded-DEFAULT bg-primary-fixed/50 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">grid_view</span>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface line-through item-title">Vidro Tingido de Roxo</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Total: <span class="font-semibold text-on-surface">64</span> · Restante: <span class="item-remaining font-semibold text-primary">0</span>
+</p>
+</div>
+</div>
+<span class="item-stack-badge bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm px-2.5 py-1 rounded-full shrink-0">
+            1 stack
+          </span>
+</div>
+<div class="mt-space-sm pt-space-sm border-t border-surface-container flex items-center justify-between">
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+            Coletado: <span class="item-collected font-label-lg text-label-lg text-on-surface">64</span>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Diminuir quantidade" class="btn-minus w-9 h-9 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface flex items-center justify-center active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<button aria-label="Aumentar quantidade" class="btn-plus w-9 h-9 rounded-full bg-primary text-on-primary hover:bg-primary-container flex items-center justify-center active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Item 3: Madeira de Carvalho (Parcial) -->
+<article class="material-card bg-surface-container-lowest rounded-lg p-space-md ambient-shadow transition-all duration-200" data-collected="100" data-name="madeira de carvalho" data-total="180">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<input class="item-checkbox w-5 h-5 rounded border-outline text-primary focus:ring-primary/30 cursor-pointer" type="checkbox"/>
+<div class="w-10 h-10 rounded-DEFAULT bg-tertiary-fixed/40 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-tertiary">forest</span>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface item-title">Madeira de Carvalho</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Total: <span class="font-semibold text-on-surface">180</span> · Restante: <span class="item-remaining font-semibold text-primary">80</span>
+</p>
+</div>
+</div>
+<span class="item-stack-badge bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm px-2.5 py-1 rounded-full shrink-0">
+            1 stack + 36
+          </span>
+</div>
+<div class="mt-space-sm pt-space-sm border-t border-surface-container flex items-center justify-between">
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+            Coletado: <span class="item-collected font-label-lg text-label-lg text-on-surface">100</span>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Diminuir quantidade" class="btn-minus w-9 h-9 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface flex items-center justify-center active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<button aria-label="Aumentar quantidade" class="btn-plus w-9 h-9 rounded-full bg-primary text-on-primary hover:bg-primary-container flex items-center justify-center active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Item 4: Tijolos de Pedra (Parcial) -->
+<article class="material-card bg-surface-container-lowest rounded-lg p-space-md ambient-shadow transition-all duration-200" data-collected="92" data-name="tijolos de pedra" data-total="128">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<input class="item-checkbox w-5 h-5 rounded border-outline text-primary focus:ring-primary/30 cursor-pointer" type="checkbox"/>
+<div class="w-10 h-10 rounded-DEFAULT bg-surface-container-low flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant">view_quilt</span>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface item-title">Tijolos de Pedra</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Total: <span class="font-semibold text-on-surface">128</span> · Restante: <span class="item-remaining font-semibold text-primary">36</span>
+</p>
+</div>
+</div>
+<span class="item-stack-badge bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm px-2.5 py-1 rounded-full shrink-0">
+            1 stack + 28
+          </span>
+</div>
+<div class="mt-space-sm pt-space-sm border-t border-surface-container flex items-center justify-between">
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+            Coletado: <span class="item-collected font-label-lg text-label-lg text-on-surface">92</span>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Diminuir quantidade" class="btn-minus w-9 h-9 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface flex items-center justify-center active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<button aria-label="Aumentar quantidade" class="btn-plus w-9 h-9 rounded-full bg-primary text-on-primary hover:bg-primary-container flex items-center justify-center active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</article>
+</section>
+</main>
+<!-- BottomNavBar (Materiais ativo) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-space-sm py-space-xs bg-surface-container-lowest dark:bg-inverse-surface rounded-t-lg shadow-md dark:shadow-none">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-space-md py-space-xs hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-95 transition-all duration-200" data-icon="folder_special" href="#">
+<span class="material-symbols-outlined">folder_special</span>
+<span class="text-label-sm font-label-sm mt-0.5">Projetos</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-space-md py-space-xs hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-95 transition-all duration-200" data-icon="view_in_ar" href="#">
+<span class="material-symbols-outlined">view_in_ar</span>
+<span class="text-label-sm font-label-sm mt-0.5">Espaço 3D</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-fixed dark:bg-primary text-on-primary-fixed dark:text-on-primary rounded-full px-space-md py-space-xs active:scale-95 transition-all duration-200" data-icon="inventory_2" data-weight="fill" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="text-label-sm font-label-sm mt-0.5">Materiais</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-space-md py-space-xs hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-95 transition-all duration-200" data-icon="settings" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-sm font-label-sm mt-0.5">Ajustes</span>
+</a>
+</nav>
+<script>
+    (function () {
+      const cards = document.querySelectorAll('.material-card');
+      const overallPercentEl = document.getElementById('overall-percent');
+      const overallBlocksEl = document.getElementById('overall-blocks');
+      const overallBarEl = document.getElementById('overall-bar');
+      const remainingSummaryEl = document.getElementById('remaining-summary');
+      const searchInput = document.getElementById('search-input');
+
+      function formatStacks(count) {
+        const stacks = Math.floor(count / 64);
+        const remainder = count % 64;
+        if (stacks > 0 && remainder > 0) {
+          return `${stacks} ${stacks === 1 ? 'stack' : 'stacks'} + ${remainder}`;
+        } else if (stacks > 0) {
+          return `${stacks} ${stacks === 1 ? 'stack' : 'stacks'}`;
+        }
+        return `${remainder} blocos`;
+      }
+
+      function updateOverallProgress() {
+        let totalAll = 0;
+        let collectedAll = 0;
+        cards.forEach(card => {
+          totalAll += parseInt(card.dataset.total, 10);
+          collectedAll += parseInt(card.dataset.collected, 10);
+        });
+        const percent = totalAll > 0 ? Math.round((collectedAll / totalAll) * 100) : 0;
+        const remainingAll = Math.max(0, totalAll - collectedAll);
+
+        overallPercentEl.textContent = `${percent}%`;
+        overallBlocksEl.textContent = `${collectedAll} / ${totalAll} blocos`;
+        overallBarEl.style.width = `${percent}%`;
+        remainingSummaryEl.textContent = remainingAll === 0 ? 'Tudo coletado!' : `Faltam ${remainingAll}`;
+      }
+
+      function syncCardUI(card) {
+        const total = parseInt(card.dataset.total, 10);
+        const collected = parseInt(card.dataset.collected, 10);
+        const remaining = Math.max(0, total - collected);
+
+        card.querySelector('.item-collected').textContent = collected;
+        card.querySelector('.item-remaining').textContent = remaining;
+        card.querySelector('.item-stack-badge').textContent = formatStacks(collected);
+
+        const checkbox = card.querySelector('.item-checkbox');
+        const title = card.querySelector('.item-title');
+        const badge = card.querySelector('.item-stack-badge');
+
+        if (collected >= total) {
+          checkbox.checked = true;
+          title.classList.add('line-through');
+          card.classList.add('opacity-80');
+          badge.classList.remove('bg-primary-fixed', 'text-on-primary-fixed');
+          badge.classList.add('bg-tertiary-fixed', 'text-on-tertiary-fixed');
+        } else {
+          checkbox.checked = false;
+          title.classList.remove('line-through');
+          card.classList.remove('opacity-80');
+          badge.classList.remove('bg-tertiary-fixed', 'text-on-tertiary-fixed');
+          badge.classList.add('bg-primary-fixed', 'text-on-primary-fixed');
+        }
+        updateOverallProgress();
+      }
+
+      cards.forEach(card => {
+        const btnPlus = card.querySelector('.btn-plus');
+        const btnMinus = card.querySelector('.btn-minus');
+        const checkbox = card.querySelector('.item-checkbox');
+
+        btnPlus.addEventListener('click', () => {
+          const total = parseInt(card.dataset.total, 10);
+          let collected = parseInt(card.dataset.collected, 10);
+          if (collected < total) {
+            collected = Math.min(total, collected + 1);
+            card.dataset.collected = collected;
+            syncCardUI(card);
+          }
+        });
+
+        btnMinus.addEventListener('click', () => {
+          let collected = parseInt(card.dataset.collected, 10);
+          if (collected > 0) {
+            collected = Math.max(0, collected - 1);
+            card.dataset.collected = collected;
+            syncCardUI(card);
+          }
+        });
+
+        checkbox.addEventListener('change', () => {
+          const total = parseInt(card.dataset.total, 10);
+          card.dataset.collected = checkbox.checked ? total : 0;
+          syncCardUI(card);
+        });
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.trim().toLowerCase();
+        cards.forEach(card => {
+          const name = card.dataset.name;
+          card.style.display = name.includes(query) ? 'block' : 'none';
+        });
+      });
+    })();
+  </script>
+</body></html>

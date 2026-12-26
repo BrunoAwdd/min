@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inventário de Materiais — Star Building Assistant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed-dim": "#ddc57a",
+            "surface": "#faf9fc",
+            "on-primary-container": "#fffbff",
+            "on-background": "#1a1c1e",
+            "primary": "#614ca9",
+            "tertiary-fixed": "#fbe193",
+            "on-error": "#ffffff",
+            "inverse-primary": "#ccbdff",
+            "outline-variant": "#cac4d3",
+            "primary-container": "#7a66c4",
+            "on-error-container": "#93000a",
+            "secondary-fixed": "#ffd7f5",
+            "on-primary": "#ffffff",
+            "on-secondary-fixed": "#370236",
+            "secondary-fixed-dim": "#f7afeb",
+            "on-primary-fixed-variant": "#4c3692",
+            "error": "#ba1a1a",
+            "background": "#faf9fc",
+            "surface-container": "#eeedf0",
+            "on-tertiary-container": "#4e3e00",
+            "on-tertiary-fixed-variant": "#564504",
+            "surface-tint": "#644fac",
+            "on-secondary": "#ffffff",
+            "tertiary": "#6f5d1d",
+            "on-surface-variant": "#484551",
+            "inverse-on-surface": "#f1f0f3",
+            "surface-dim": "#dadadc",
+            "inverse-surface": "#2f3033",
+            "on-secondary-container": "#7b4175",
+            "surface-container-high": "#e8e8eb",
+            "surface-bright": "#faf9fc",
+            "primary-fixed": "#e7deff",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed": "#231b00",
+            "surface-container-highest": "#e3e2e5",
+            "surface-variant": "#e3e2e5",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-container": "#c1aa62",
+            "secondary": "#85497e",
+            "on-primary-fixed": "#1f005f",
+            "outline": "#797582",
+            "on-surface": "#1a1c1e",
+            "surface-container-low": "#f4f3f6",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#6a3264",
+            "secondary-container": "#fdb5f1",
+            "primary-fixed-dim": "#ccbdff"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin-tablet": "2rem",
+            "gutter-desktop": "1.5rem",
+            "margin-desktop": "3rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "label-md": [
+              "Plus Jakarta Sans"
+            ],
+            "display": [
+              "Plus Jakarta Sans"
+            ],
+            "body-md": [
+              "DM Sans"
+            ],
+            "headline-sm": [
+              "Plus Jakarta Sans"
+            ],
+            "headline-lg-mobile": [
+              "Plus Jakarta Sans"
+            ],
+            "body-sm": [
+              "DM Sans"
+            ],
+            "label-sm": [
+              "Plus Jakarta Sans"
+            ],
+            "headline-md": [
+              "Plus Jakarta Sans"
+            ],
+            "body-lg": [
+              "DM Sans"
+            ],
+            "label-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "display-mobile": [
+              "Plus Jakarta Sans"
+            ],
+            "headline-lg": [
+              "Plus Jakarta Sans"
+            ]
+          },
+          "fontSize": {
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "fontWeight": "600"
+              }
+            ],
+            "display": [
+              "48px",
+              {
+                "lineHeight": "56px",
+                "fontWeight": "800"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-sm": [
+              "18px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg-mobile": [
+              "24px",
+              {
+                "lineHeight": "32px",
+                "fontWeight": "700"
+              }
+            ],
+            "body-sm": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-sm": [
+              "10px",
+              {
+                "lineHeight": "12px",
+                "fontWeight": "700"
+              }
+            ],
+            "headline-md": [
+              "22px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "600"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "600"
+              }
+            ],
+            "display-mobile": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "fontWeight": "800"
+              }
+            ],
+            "headline-lg": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "fontWeight": "700"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .ambient-card {
+      box-shadow: 0 4px 16px -2px rgba(94, 74, 140, 0.06), 0 12px 32px -4px rgba(94, 74, 140, 0.08);
+    }
+    .voxel-cube {
+      box-shadow: inset -3px -3px 0px rgba(0,0,0,0.12), inset 3px 3px 0px rgba(255,255,255,0.28);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="flex min-h-screen">
+<!-- SideNavBar (Persistent) -->
+<aside class="fixed docked left-0 top-0 h-screen w-64 rounded-r-lg bg-surface-container-low dark:bg-inverse-surface z-30">
+<div class="flex flex-col justify-between h-full px-4 py-6">
+<div class="space-y-6">
+<!-- Brand & Avatar Header -->
+<div class="flex items-center gap-3 px-2">
+<img alt="Avatar do construtor" class="w-11 h-11 rounded-full object-cover bg-primary-fixed ring-2 ring-surface-container-lowest" data-alt="A charming 3D voxel-style avatar of a friendly architect character wearing pastel lavender glasses and a cozy sweater, set against a soft cream background. Soft studio lighting, clean minimalist aesthetic, matching a calming creative 3D building assistant interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBVkB33kMUIYxQ5_IKOaNHHZgyo_BZ4Gj5nQp2pBR0pWBLfldkUgnz4s6RMTeEldBmULw1nLEUUfZYibLuGS_yZJwFXpYljDcSMJYVxHCH1glOJl72a-O-bB0ncnCbUa7UZbhteuNvTSGexbYsRyRK5ZYG02k9RAag6hHzHaJtAPz2nH8VnIlRbKEecX0Uv4WfztQ43wkU18CVHY2dydEyZ_gwDR6Lx5U6Lh626C8"/>
+<div>
+<h2 class="text-headline-sm font-headline-sm font-extrabold text-primary dark:text-inverse-primary tracking-tight">Star Building</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Estúdio 3D</p>
+</div>
+</div>
+<!-- Primary CTA -->
+<button class="w-full flex items-center justify-center gap-2 bg-primary hover:bg-on-primary-fixed-variant text-on-primary font-label-lg text-label-lg py-3 px-5 rounded-full transition-all duration-200 active:scale-95 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>Novo Projeto</span>
+</button>
+<!-- Navigation Links -->
+<nav aria-label="Navegação principal" class="space-y-1.5 pt-2">
+<a class="flex items-center gap-3 px-4 py-3 text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface rounded-full active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]">folder_open</span>
+<span>Meus Projetos</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface rounded-full active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]">upload_file</span>
+<span>Importar</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface rounded-full active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]">view_in_ar</span>
+<span>Espaço 3D</span>
+</a>
+<!-- Active Tab: Materiais -->
+<a aria-current="page" class="flex items-center gap-3 px-4 py-3 text-label-lg font-label-lg text-primary dark:text-inverse-primary font-bold bg-surface-container-lowest rounded-full active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span>Materiais</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface rounded-full active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]">settings</span>
+<span>Configurações</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Project Status Pill -->
+<div class="bg-surface-container-lowest rounded-DEFAULT p-4 space-y-2 border border-outline-variant/30">
+<div class="flex items-center justify-between">
+<span class="text-label-md font-label-md text-on-surface-variant">Projeto ativo</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-label-sm font-label-sm">Camada 14/22</span>
+</div>
+<p class="text-label-lg font-label-lg text-on-surface truncate">Observatório Astral</p>
+</div>
+</div>
+</aside>
+<!-- Main Workspace Content -->
+<main class="flex-1 ml-64 p-8 lg:p-12 max-w-[1440px]">
+<!-- Top Header with Mode Selector -->
+<header class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8">
+<div class="space-y-1.5">
+<div class="flex items-center gap-2 text-label-md font-label-md text-primary">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+<span>Lista de Suprimentos</span>
+</div>
+<h1 class="text-headline-lg font-headline-lg text-on-surface tracking-tight">Inventário de Materiais</h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant">
+            Confira a contagem exata de blocos, IDs técnicos e stacks para construir o <strong class="font-semibold text-on-surface">Observatório Astral</strong>.
+          </p>
+</div>
+<!-- Seletor claro entre Modo Criativo (ativo) e Modo Survival -->
+<div aria-label="Modo de Jogo" class="flex items-center bg-surface-container-low p-1.5 rounded-full border border-outline-variant/40 self-start lg:self-center" role="group">
+<button class="flex items-center gap-2 px-5 py-2.5 rounded-full text-label-lg font-label-lg bg-primary text-on-primary shadow-sm transition-all duration-200" id="btn-criativo" onclick="setGameMode('criativo')">
+<span class="material-symbols-outlined text-[20px]">all_inclusive</span>
+<span>Modo Criativo</span>
+</button>
+<button class="flex items-center gap-2 px-5 py-2.5 rounded-full text-label-lg font-label-lg text-on-surface-variant hover:text-on-surface transition-all duration-200" id="btn-survival" onclick="setGameMode('survival')">
+<span class="material-symbols-outlined text-[20px]">construction</span>
+<span>Modo Survival</span>
+</button>
+</div>
+</header>
+<!-- Bento Summary Cards -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+<div class="bg-surface-container-lowest rounded-lg p-6 ambient-card border border-outline-variant/20 flex items-center justify-between">
+<div class="space-y-1">
+<p class="text-label-md font-label-md text-on-surface-variant">Total de Blocos</p>
+<p class="text-headline-lg font-headline-lg text-on-surface">1.630</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Em 22 camadas planejadas</p>
+</div>
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[26px]">deployed_code</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-6 ambient-card border border-outline-variant/20 flex items-center justify-between">
+<div class="space-y-1">
+<p class="text-label-md font-label-md text-on-surface-variant">Referência em Stacks (64)</p>
+<p class="text-headline-lg font-headline-lg text-on-surface">25 stacks <span class="text-headline-sm font-headline-sm text-primary">+ 30</span></p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Ocupa menos de 1 baú simples</p>
+</div>
+<div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[26px]">grid_view</span>
+</div>
+</div>
+<div class="bg-primary-fixed/40 rounded-lg p-6 border border-primary/15 flex items-center justify-between transition-colors duration-200" id="mode-info-card">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-primary text-on-primary text-label-sm font-label-sm" id="mode-badge">Criativo Ativo</span>
+</div>
+<p class="text-headline-sm font-headline-sm text-on-primary-fixed pt-1" id="mode-title">Acesso Ilimitado</p>
+<p class="text-body-sm font-body-sm text-on-primary-fixed-variant" id="mode-desc">Use os IDs técnicos para buscar rápido no menu criativo.</p>
+</div>
+<div class="w-12 h-12 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[26px]" id="mode-icon">auto_fix_high</span>
+</div>
+</div>
+</section>
+<!-- Search & Category Filter Bar -->
+<section class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-6">
+<!-- Search Input -->
+<div class="relative w-full md:w-96">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full pl-11 pr-5 py-3 rounded-full bg-surface-container-lowest border border-outline-variant/50 text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all" id="search-input" placeholder="Buscar por nome ou ID (ex: oak_planks)..." type="text"/>
+</div>
+<!-- Category Filter Pills -->
+<div class="flex flex-wrap items-center gap-2" id="category-filters">
+<button class="cat-btn px-4 py-2 rounded-full text-label-md font-label-md bg-primary text-on-primary transition-all" data-cat="Todos">Todos</button>
+<button class="cat-btn px-4 py-2 rounded-full text-label-md font-label-md bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container border border-outline-variant/40 transition-all" data-cat="Madeira">Madeira</button>
+<button class="cat-btn px-4 py-2 rounded-full text-label-md font-label-md bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container border border-outline-variant/40 transition-all" data-cat="Concreto">Concreto</button>
+<button class="cat-btn px-4 py-2 rounded-full text-label-md font-label-md bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container border border-outline-variant/40 transition-all" data-cat="Vidro">Vidro</button>
+<button class="cat-btn px-4 py-2 rounded-full text-label-md font-label-md bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container border border-outline-variant/40 transition-all" data-cat="Pedra">Pedra</button>
+<button class="cat-btn px-4 py-2 rounded-full text-label-md font-label-md bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container border border-outline-variant/40 transition-all" data-cat="Iluminação">Iluminação</button>
+</div>
+</section>
+<!-- Organized Materials Table -->
+<section class="bg-surface-container-lowest rounded-lg ambient-card border border-outline-variant/25 overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/70 border-b border-outline-variant/30">
+<th class="py-4 px-6 text-label-md font-label-md text-on-surface-variant">Bloco</th>
+<th class="py-4 px-6 text-label-md font-label-md text-on-surface-variant">ID Técnico</th>
+<th class="py-4 px-6 text-label-md font-label-md text-on-surface-variant">Categoria</th>
+<th class="py-4 px-6 text-label-md font-label-md text-on-surface-variant text-right">Quantidade Exata</th>
+<th class="py-4 px-6 text-label-md font-label-md text-on-surface-variant">Stacks (64 blocos)</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20" id="materials-tbody">
+<!-- Row 1 -->
+<tr class="material-row hover:bg-surface-container-low/50 transition-colors" data-cat="Madeira" data-id="minecraft:oak_planks" data-name="tábuas de carvalho">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-DEFAULT bg-tertiary-container voxel-cube flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-tertiary-container text-[20px]">texture</span>
+</div>
+<span class="text-label-lg font-label-lg text-on-surface">Tábuas de Carvalho</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<button class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low hover:bg-primary-fixed text-on-surface-variant hover:text-on-primary-fixed font-mono text-body-sm transition-colors" onclick="copyId('minecraft:oak_planks')" title="Copiar ID técnico">
+<span>minecraft:oak_planks</span>
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</td>
+<td class="py-4 px-6">
+<span class="px-3 py-1 rounded-full bg-tertiary-fixed/60 text-on-tertiary-fixed-variant text-label-md font-label-md">Madeira</span>
+</td>
+<td class="py-4 px-6 text-right">
+<span class="text-headline-sm font-headline-sm text-on-surface">512</span>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-label-md font-label-md">8 stacks</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">(8 × 64)</span>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="material-row hover:bg-surface-container-low/50 transition-colors" data-cat="Concreto" data-id="minecraft:white_concrete" data-name="concreto branco">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-DEFAULT bg-surface-container-high voxel-cube flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">square</span>
+</div>
+<span class="text-label-lg font-label-lg text-on-surface">Concreto Branco</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<button class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low hover:bg-primary-fixed text-on-surface-variant hover:text-on-primary-fixed font-mono text-body-sm transition-colors" onclick="copyId('minecraft:white_concrete')" title="Copiar ID técnico">
+<span>minecraft:white_concrete</span>
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</td>
+<td class="py-4 px-6">
+<span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant text-label-md font-label-md">Concreto</span>
+</td>
+<td class="py-4 px-6 text-right">
+<span class="text-headline-sm font-headline-sm text-on-surface">384</span>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-label-md font-label-md">6 stacks</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">(6 × 64)</span>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="material-row hover:bg-surface-container-low/50 transition-colors" data-cat="Vidro" data-id="minecraft:purple_stained_glass" data-name="vidro tingido de roxo">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-DEFAULT bg-primary-container/80 voxel-cube flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary text-[20px]">blur_on</span>
+</div>
+<span class="text-label-lg font-label-lg text-on-surface">Vidro Tingido de Roxo</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<button class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low hover:bg-primary-fixed text-on-surface-variant hover:text-on-primary-fixed font-mono text-body-sm transition-colors" onclick="copyId('minecraft:purple_stained_glass')" title="Copiar ID técnico">
+<span>minecraft:purple_stained_glass</span>
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</td>
+<td class="py-4 px-6">
+<span class="px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant text-label-md font-label-md">Vidro</span>
+</td>
+<td class="py-4 px-6 text-right">
+<span class="text-headline-sm font-headline-sm text-on-surface">256</span>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-label-md font-label-md">4 stacks</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">(4 × 64)</span>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="material-row hover:bg-surface-container-low/50 transition-colors" data-cat="Pedra" data-id="minecraft:stone_bricks" data-name="tijolos de pedra">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-DEFAULT bg-outline/60 voxel-cube flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary text-[20px]">mobile_share_stack</span>
+</div>
+<span class="text-label-lg font-label-lg text-on-surface">Tijolos de Pedra</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<button class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low hover:bg-primary-fixed text-on-surface-variant hover:text-on-primary-fixed font-mono text-body-sm transition-colors" onclick="copyId('minecraft:stone_bricks')" title="Copiar ID técnico">
+<span>minecraft:stone_bricks</span>
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</td>
+<td class="py-4 px-6">
+<span class="px-3 py-1 rounded-full bg-surface-container-highest text-on-surface-variant text-label-md font-label-md">Pedra</span>
+</td>
+<td class="py-4 px-6 text-right">
+<span class="text-headline-sm font-headline-sm text-on-surface">218</span>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-label-md font-label-md">3 stacks + 26</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">(3 × 64 + 26)</span>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="material-row hover:bg-surface-container-low/50 transition-colors" data-cat="Madeira" data-id="minecraft:oak_log" data-name="tronco de carvalho">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-DEFAULT bg-tertiary voxel-cube flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-tertiary text-[20px]">forest</span>
+</div>
+<span class="text-label-lg font-label-lg text-on-surface">Tronco de Carvalho</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<button class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low hover:bg-primary-fixed text-on-surface-variant hover:text-on-primary-fixed font-mono text-body-sm transition-colors" onclick="copyId('minecraft:oak_log')" title="Copiar ID técnico">
+<span>minecraft:oak_log</span>
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</td>
+<td class="py-4 px-6">
+<span class="px-3 py-1 rounded-full bg-tertiary-fixed/60 text-on-tertiary-fixed-variant text-label-md font-label-md">Madeira</span>
+</td>
+<td class="py-4 px-6 text-right">
+<span class="text-headline-sm font-headline-sm text-on-surface">148</span>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-label-md font-label-md">2 stacks + 20</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">(2 × 64 + 20)</span>
+</div>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="material-row hover:bg-surface-container-low/50 transition-colors" data-cat="Iluminação" data-id="minecraft:sea_lantern" data-name="lanterna do mar">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-DEFAULT bg-tertiary-fixed voxel-cube flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-tertiary-fixed text-[20px]">light_mode</span>
+</div>
+<span class="text-label-lg font-label-lg text-on-surface">Lanterna do Mar</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<button class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low hover:bg-primary-fixed text-on-surface-variant hover:text-on-primary-fixed font-mono text-body-sm transition-colors" onclick="copyId('minecraft:sea_lantern')" title="Copiar ID técnico">
+<span>minecraft:sea_lantern</span>
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</td>
+<td class="py-4 px-6">
+<span class="px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-label-md font-label-md">Iluminação</span>
+</td>
+<td class="py-4 px-6 text-right">
+<span class="text-headline-sm font-headline-sm text-on-surface">112</span>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-label-md font-label-md">1 stack + 48</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">(1 × 64 + 48)</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+<!-- Copy Toast Notification -->
+<div class="fixed bottom-6 right-6 bg-inverse-surface text-inverse-on-surface px-5 py-3 rounded-full shadow-lg flex items-center gap-2 text-label-lg font-label-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50" id="copy-toast">
+<span class="material-symbols-outlined text-inverse-primary text-[20px]">check_circle</span>
+<span id="copy-toast-text">ID copiado!</span>
+</div>
+<script>
+    function setGameMode(mode) {
+      const btnCriativo = document.getElementById('btn-criativo');
+      const btnSurvival = document.getElementById('btn-survival');
+      const modeCard = document.getElementById('mode-info-card');
+      const modeBadge = document.getElementById('mode-badge');
+      const modeTitle = document.getElementById('mode-title');
+      const modeDesc = document.getElementById('mode-desc');
+      const modeIcon = document.getElementById('mode-icon');
+
+      if (mode === 'criativo') {
+        btnCriativo.className = 'flex items-center gap-2 px-5 py-2.5 rounded-full text-label-lg font-label-lg bg-primary text-on-primary shadow-sm transition-all duration-200';
+        btnSurvival.className = 'flex items-center gap-2 px-5 py-2.5 rounded-full text-label-lg font-label-lg text-on-surface-variant hover:text-on-surface transition-all duration-200';
+        modeCard.className = 'bg-primary-fixed/40 rounded-lg p-6 border border-primary/15 flex items-center justify-between transition-colors duration-200';
+        modeBadge.className = 'px-2.5 py-0.5 rounded-full bg-primary text-on-primary text-label-sm font-label-sm';
+        modeBadge.textContent = 'Criativo Ativo';
+        modeTitle.textContent = 'Acesso Ilimitado';
+        modeDesc.textContent = 'Use os IDs técnicos para buscar rápido no menu criativo.';
+        modeIcon.textContent = 'auto_fix_high';
+      } else {
+        btnSurvival.className = 'flex items-center gap-2 px-5 py-2.5 rounded-full text-label-lg font-label-lg bg-primary text-on-primary shadow-sm transition-all duration-200';
+        btnCriativo.className = 'flex items-center gap-2 px-5 py-2.5 rounded-full text-label-lg font-label-lg text-on-surface-variant hover:text-on-surface transition-all duration-200';
+        modeCard.className = 'bg-tertiary-fixed/50 rounded-lg p-6 border border-tertiary/20 flex items-center justify-between transition-colors duration-200';
+        modeBadge.className = 'px-2.5 py-0.5 rounded-full bg-tertiary text-on-tertiary text-label-sm font-label-sm';
+        modeBadge.textContent = 'Survival Ativo';
+        modeTitle.textContent = 'Planejamento de Coleta';
+        modeDesc.textContent = 'Prepare 26 espaços no inventário para carregar todos os stacks.';
+        modeIcon.textContent = 'backpack';
+      }
+    }
+
+    function copyId(idText) {
+      navigator.clipboard?.writeText(idText);
+      const toast = document.getElementById('copy-toast');
+      const toastText = document.getElementById('copy-toast-text');
+      toastText.textContent = `Copiado: ${idText}`;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 2000);
+    }
+
+    // Search & Category Filtering
+    let currentCategory = 'Todos';
+    const searchInput = document.getElementById('search-input');
+    const catButtons = document.querySelectorAll('.cat-btn');
+    const rows = document.querySelectorAll('.material-row');
+
+    function filterTable() {
+      const query = searchInput.value.toLowerCase().trim();
+      rows.forEach(row => {
+        const name = row.dataset.name;
+        const id = row.dataset.id;
+        const cat = row.dataset.cat;
+        const matchesSearch = name.includes(query) || id.includes(query);
+        const matchesCat = currentCategory === 'Todos' || cat === currentCategory;
+        row.style.display = (matchesSearch && matchesCat) ? '' : 'none';
+      });
+    }
+
+    searchInput.addEventListener('input', filterTable);
+
+    catButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentCategory = btn.dataset.cat;
+        catButtons.forEach(b => {
+          b.className = 'cat-btn px-4 py-2 rounded-full text-label-md font-label-md bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container border border-outline-variant/40 transition-all';
+        });
+        btn.className = 'cat-btn px-4 py-2 rounded-full text-label-md font-label-md bg-primary text-on-primary transition-all';
+        filterTable();
+      });
+    });
+  </script>
+</body></html>

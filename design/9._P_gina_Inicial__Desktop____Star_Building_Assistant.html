@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Star Building Assistant — Grandes ideias. Pequenos blocos.</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed-dim": "#ddc57a",
+            "surface": "#faf9fc",
+            "on-primary-container": "#fffbff",
+            "on-background": "#1a1c1e",
+            "primary": "#614ca9",
+            "tertiary-fixed": "#fbe193",
+            "on-error": "#ffffff",
+            "inverse-primary": "#ccbdff",
+            "outline-variant": "#cac4d3",
+            "primary-container": "#7a66c4",
+            "on-error-container": "#93000a",
+            "secondary-fixed": "#ffd7f5",
+            "on-primary": "#ffffff",
+            "on-secondary-fixed": "#370236",
+            "secondary-fixed-dim": "#f7afeb",
+            "on-primary-fixed-variant": "#4c3692",
+            "error": "#ba1a1a",
+            "background": "#faf9fc",
+            "surface-container": "#eeedf0",
+            "on-tertiary-container": "#4e3e00",
+            "on-tertiary-fixed-variant": "#564504",
+            "surface-tint": "#644fac",
+            "on-secondary": "#ffffff",
+            "tertiary": "#6f5d1d",
+            "on-surface-variant": "#484551",
+            "inverse-on-surface": "#f1f0f3",
+            "surface-dim": "#dadadc",
+            "inverse-surface": "#2f3033",
+            "on-secondary-container": "#7b4175",
+            "surface-container-high": "#e8e8eb",
+            "surface-bright": "#faf9fc",
+            "primary-fixed": "#e7deff",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed": "#231b00",
+            "surface-container-highest": "#e3e2e5",
+            "surface-variant": "#e3e2e5",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-container": "#c1aa62",
+            "secondary": "#85497e",
+            "on-primary-fixed": "#1f005f",
+            "outline": "#797582",
+            "on-surface": "#1a1c1e",
+            "surface-container-low": "#f4f3f6",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#6a3264",
+            "secondary-container": "#fdb5f1",
+            "primary-fixed-dim": "#ccbdff"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin-tablet": "2rem",
+            "gutter-desktop": "1.5rem",
+            "margin-desktop": "3rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-md": "1rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "label-md": ["Plus Jakarta Sans"],
+            "display": ["Plus Jakarta Sans"],
+            "body-md": ["DM Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-sm": ["DM Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-lg": ["DM Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "display-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "display": ["48px", { "lineHeight": "56px", "fontWeight": "800" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-sm": ["10px", { "lineHeight": "12px", "fontWeight": "700" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "fontWeight": "600" }],
+            "display-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "800" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .shadow-ambient {
+      box-shadow: 0 4px 16px -2px rgba(94, 74, 140, 0.06), 0 12px 32px -4px rgba(94, 74, 140, 0.08);
+    }
+    .shadow-elevated {
+      box-shadow: 0 16px 48px -8px rgba(31, 31, 37, 0.12);
+    }
+    .ghost-border {
+      border: 1px solid rgba(142, 121, 217, 0.14);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-lg text-body-lg antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar (Shared Component) -->
+<header class="sticky top-0 z-50 w-full bg-surface/90 backdrop-blur-md shadow-sm">
+<nav class="flex justify-between items-center w-full max-w-7xl mx-auto px-8 py-4">
+<!-- Brand Logo -->
+<a class="flex items-center gap-3 group" href="#">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-ambient group-hover:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">view_in_ar</span>
+</div>
+<span class="text-headline-md font-headline-md font-extrabold text-primary tracking-tight">Star Building Assistant</span>
+</a>
+<!-- Navigation Links -->
+<div class="hidden md:flex items-center gap-2">
+<a class="px-4 py-2 text-label-lg font-label-lg text-primary font-bold hover:text-primary hover:bg-surface-container-low rounded-full active:scale-95 transition-all duration-200" href="#recursos">Recursos</a>
+<a class="px-4 py-2 text-label-lg font-label-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded-full active:scale-95 transition-all duration-200" href="#como-funciona">Como Funciona</a>
+<a class="px-4 py-2 text-label-lg font-label-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded-full active:scale-95 transition-all duration-200" href="#modos">Comunidade</a>
+<a class="px-4 py-2 text-label-lg font-label-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded-full active:scale-95 transition-all duration-200" href="#segunda-tela">Preços</a>
+</div>
+<!-- Trailing Actions & Language Selector -->
+<div class="flex items-center gap-3">
+<!-- Seletor PT-BR / EN -->
+<div class="hidden lg:flex items-center bg-surface-container-low rounded-full p-1 ghost-border">
+<button class="px-3 py-1 rounded-full text-label-md font-label-md bg-surface-container-lowest text-primary shadow-sm transition-all" id="btn-pt" onclick="setLang('pt')" type="button">PT-BR</button>
+<button class="px-3 py-1 rounded-full text-label-md font-label-md text-on-surface-variant hover:text-primary transition-all" id="btn-en" onclick="setLang('en')" type="button">EN</button>
+</div>
+<a class="px-5 py-2.5 rounded-full text-label-lg font-label-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-low active:scale-95 transition-all duration-200" href="#cta-final">Entrar</a>
+<a class="px-6 py-2.5 rounded-full text-label-lg font-label-lg bg-primary text-on-primary hover:bg-on-primary-fixed-variant shadow-ambient hover:-translate-y-0.5 active:scale-95 transition-all duration-200" href="#cta-final">Criar Conta</a>
+</div>
+</nav>
+</header>
+<!-- Hero Section (2 Columns) -->
+<section class="relative overflow-hidden bg-background pt-12 pb-20 lg:pt-20 lg:pb-28">
+<!-- Subtle pastel ambient blobs -->
+<div class="absolute -top-24 -right-24 w-96 h-96 bg-primary-fixed/50 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute bottom-0 -left-24 w-80 h-80 bg-secondary-fixed/40 rounded-full blur-3xl pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+<!-- Left Column: Copy & Pill CTAs -->
+<div class="lg:col-span-6 space-y-8">
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-fixed/60 text-on-primary-fixed-variant text-label-md font-label-md ghost-border">
+<span class="material-symbols-outlined text-primary" style="font-size: 18px; font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span>Seu estúdio de arquitetura voxel em 3D</span>
+</div>
+<h1 class="font-display text-display text-on-surface tracking-tight">
+          Grandes ideias.<br/>
+<span class="text-primary">Pequenos blocos.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl leading-relaxed">
+          Transforme qualquer planta baixa ou modelo 3D em guias interativos camada por camada. Planeje materiais, visualize medidas exatas e construa sem ansiedade no seu ritmo.
+        </p>
+<div class="flex flex-wrap items-center gap-4 pt-2">
+<a class="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-primary text-on-primary font-label-lg text-label-lg shadow-ambient hover:bg-on-primary-fixed-variant hover:-translate-y-0.5 active:scale-95 transition-all duration-200" href="#cta-final">
+<span>Começar a construir</span>
+<span class="material-symbols-outlined" style="font-size: 20px;">arrow_forward</span>
+</a>
+<a class="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-secondary-fixed/60 text-on-secondary-fixed-variant font-label-lg text-label-lg hover:bg-secondary-fixed active:scale-95 transition-all duration-200" href="#como-funciona">
+<span class="material-symbols-outlined" style="font-size: 20px;">play_circle</span>
+<span>Veja como funciona</span>
+</a>
+</div>
+<!-- Trust / Quick Stats -->
+<div class="flex items-center gap-8 pt-4">
+<div>
+<p class="font-headline-md text-headline-md text-on-surface font-bold">+12.000</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Projetos guiados</p>
+</div>
+<div class="h-8 w-px bg-outline-variant/50"></div>
+<div>
+<p class="font-headline-md text-headline-md text-on-surface font-bold">100% PT-BR</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Blocos e materiais</p>
+</div>
+<div class="h-8 w-px bg-outline-variant/50"></div>
+<div>
+<p class="font-headline-md text-headline-md text-on-surface font-bold">Camada a camada</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Precisão espacial</p>
+</div>
+</div>
+</div>
+<!-- Right Column: Large 3D Isometric Showcase -->
+<div class="lg:col-span-6 relative">
+<div class="relative rounded-xl overflow-hidden bg-primary-fixed/30 p-3 shadow-elevated ghost-border">
+<img alt="Maquete 3D isométrica de chalé fantástico em blocos" class="w-full h-auto rounded-lg object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrDQgg8Rv0L8isL8jPNLgn5jWorAdvwcQ3V6i0D6kCdRdJOC9R1o86f6g0RxtHT0ITnzLqQB7oQE1Y4vZjUyQ0MF8PDP1CVHr3QbgcKK_JqwrQXDeSYwwrtcJxDq0UwUD9zLL6yokue_ZW2DmmC2EdRi1lPxppRjhMBOGo8Ydtn_jBh-fwW0ltjJPIYY_wbAy7lL3DmqTwCwaaUniBB-LIGncF6gEFKCg9H8h1w_6KY2"/>
+<!-- Floating Layer Pill Overlay -->
+<div class="absolute bottom-6 left-6 right-6 bg-surface-container-lowest/90 backdrop-blur-md rounded-lg p-4 shadow-ambient ghost-border flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">layers</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Chalé das Cerejeiras</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Camada 14 de 28 • 412 blocos restantes</p>
+</div>
+</div>
+<span class="px-3 py-1.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-md text-label-md">Passo a passo</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Wavy Transition: Background -> Blush Pink -->
+<div class="w-full overflow-hidden leading-none bg-background">
+<svg class="w-full h-14 md:h-20 block text-secondary-fixed/40 fill-current" preserveaspectratio="none" viewbox="0 0 1440 80">
+<path d="M0,32 C320,88 640,0 960,48 C1180,80 1340,40 1440,24 L1440,80 L0,80 Z"></path>
+</svg>
+</div>
+<!-- Section 1: Como funciona (Blush Pink) -->
+<section class="bg-secondary-fixed/40 py-20" id="como-funciona">
+<div class="max-w-7xl mx-auto px-8">
+<div class="text-center max-w-2xl mx-auto space-y-4 mb-16">
+<span class="inline-block px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-secondary-fixed-variant font-label-md text-label-md shadow-sm">Como funciona</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Do esboço à construção final em 3 passos simples</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Sem planilhas confusas ou vídeos pausados a cada segundo. Tudo foi pensado para manter seu foco no que importa: construir.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Step 1 -->
+<div class="bg-surface-container-lowest rounded-lg p-8 shadow-ambient ghost-border flex flex-col justify-between space-y-6 hover:-translate-y-1 transition-transform duration-200">
+<div class="space-y-4">
+<div class="w-14 h-14 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed-variant">
+<span class="material-symbols-outlined" style="font-size: 28px;">upload_file</span>
+</div>
+<span class="inline-block font-label-md text-label-md text-secondary">PASSO 01</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Importe seu modelo 3D</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Carregue arquivos .schem, .litematic ou escolha um dos projetos prontos da nossa biblioteca comunitária.</p>
+</div>
+<div class="pt-4 flex items-center gap-2 text-label-md font-label-md text-primary">
+<span>Suporte a múltiplos formatos</span>
+<span class="material-symbols-outlined" style="font-size: 16px;">check_circle</span>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="bg-surface-container-lowest rounded-lg p-8 shadow-ambient ghost-border flex flex-col justify-between space-y-6 hover:-translate-y-1 transition-transform duration-200">
+<div class="space-y-4">
+<div class="w-14 h-14 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed-variant">
+<span class="material-symbols-outlined" style="font-size: 28px;">inventory_2</span>
+</div>
+<span class="inline-block font-label-md text-label-md text-primary">PASSO 02</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Confira a lista de materiais</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Veja exatamente quantos blocos de cada tipo você precisa, com contagem em packs e nomes traduzidos para PT-BR.</p>
+</div>
+<div class="pt-4 flex items-center gap-2 text-label-md font-label-md text-primary">
+<span>Cálculo automático de baús</span>
+<span class="material-symbols-outlined" style="font-size: 16px;">check_circle</span>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="bg-surface-container-lowest rounded-lg p-8 shadow-ambient ghost-border flex flex-col justify-between space-y-6 hover:-translate-y-1 transition-transform duration-200">
+<div class="space-y-4">
+<div class="w-14 h-14 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined" style="font-size: 28px;">view_in_ar</span>
+</div>
+<span class="inline-block font-label-md text-label-md text-tertiary">PASSO 03</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Construa camada por camada</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Isole andares, gire a câmera livremente e avance etapa por etapa com guias holográficos de posicionamento.</p>
+</div>
+<div class="pt-4 flex items-center gap-2 text-label-md font-label-md text-primary">
+<span>Zero erro de alinhamento</span>
+<span class="material-symbols-outlined" style="font-size: 16px;">check_circle</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Wavy Transition: Blush Pink -> Soft Yellow -->
+<div class="w-full overflow-hidden leading-none bg-secondary-fixed/40">
+<svg class="w-full h-14 md:h-20 block text-tertiary-fixed/45 fill-current" preserveaspectratio="none" viewbox="0 0 1440 80">
+<path d="M0,48 C360,0 720,88 1080,32 C1260,4 1380,32 1440,48 L1440,80 L0,80 Z"></path>
+</svg>
+</div>
+<!-- Section 2: Demonstração de alvenaria 3D e etapas (Soft Yellow) -->
+<section class="bg-tertiary-fixed/45 py-20" id="recursos">
+<div class="max-w-7xl mx-auto px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Left: 3D Masonry Demo Image -->
+<div class="lg:col-span-7">
+<div class="bg-surface-container-lowest rounded-xl p-3 shadow-elevated ghost-border">
+<img alt="Demonstração 3D de alvenaria passo a passo com guias roxos" class="w-full h-auto rounded-lg object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrBHVQh6c95_NIEr5AwF4w7_4iWGgRfsgsXBGf3o1wq_kKTOa5WybxvY6uN9nBue6Q90smulXGI4fR0fZnFkw8KiC9Siu0_WXD1x6bUl2ODDNN6Qrk_Ki3GLrDrSCssXciZBYq_uXYbXkBd0wSJxs4aFUxk7P3v1p37L0IGzoTnHBaVCDgztdG95bzT-EexbbevvdUCHssMtva54jeriLUI50EZ-SHOUTYO1s5rI8HgI"/>
+</div>
+</div>
+<!-- Right: Interactive Stepper & Material Chips -->
+<div class="lg:col-span-5 space-y-6">
+<span class="inline-block px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-tertiary-fixed-variant font-label-md text-label-md shadow-sm">Precisão arquitetônica</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Cada bloco no lugar certo, com medidas reais</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+            Acompanhe o progresso da sua parede, telhado ou fundação com indicadores visuais claros e contagem exata de recursos.
+          </p>
+<!-- Stepper Capsule -->
+<div class="bg-surface-container-lowest rounded-lg p-5 shadow-ambient ghost-border space-y-4">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface">Progresso da Parede Sul</span>
+<span class="px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md">Etapa 2 de 3</span>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<div class="h-2.5 rounded-full bg-primary"></div>
+<div class="h-2.5 rounded-full bg-primary-container"></div>
+<div class="h-2.5 rounded-full bg-surface-container"></div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Agora: Posicione <strong class="text-on-surface">18× Tábuas de Carvalho</strong> sobre a fundação de pedra.
+            </p>
+</div>
+<!-- Material Chips -->
+<div class="space-y-3">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Materiais desta etapa</p>
+<div class="flex flex-wrap gap-3">
+<div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-surface-container-lowest ghost-border shadow-sm">
+<span class="w-4 h-4 rounded-sm bg-tertiary-container inline-block"></span>
+<span class="font-label-md text-label-md text-on-surface">Tábuas de Carvalho</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">×18</span>
+</div>
+<div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-surface-container-lowest ghost-border shadow-sm">
+<span class="w-4 h-4 rounded-sm bg-outline inline-block"></span>
+<span class="font-label-md text-label-md text-on-surface">Tijolos de Pedra</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">×24</span>
+</div>
+<div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-surface-container-lowest ghost-border shadow-sm">
+<span class="w-4 h-4 rounded-sm bg-primary-container inline-block"></span>
+<span class="font-label-md text-label-md text-on-surface">Vidro Tingido de Roxo</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">×6</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Wavy Transition: Soft Yellow -> Lavender -->
+<div class="w-full overflow-hidden leading-none bg-tertiary-fixed/45">
+<svg class="w-full h-14 md:h-20 block text-primary-fixed/50 fill-current" preserveaspectratio="none" viewbox="0 0 1440 80">
+<path d="M0,24 C400,80 800,8 1440,56 L1440,80 L0,80 Z"></path>
+</svg>
+</div>
+<!-- Section 3: Criativo vs. Survival (Lavender & Soft Surface) -->
+<section class="bg-primary-fixed/50 py-20" id="modos">
+<div class="max-w-7xl mx-auto px-8">
+<div class="text-center max-w-2xl mx-auto space-y-4 mb-14">
+<span class="inline-block px-4 py-1.5 rounded-full bg-surface-container-lowest text-on-primary-fixed-variant font-label-md text-label-md shadow-sm">Feito para o seu estilo</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Criativo ou Survival? Você escolhe.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">O Star Building Assistant se adapta à forma como você gosta de jogar e construir.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Card Criativo (Lavender) -->
+<div class="bg-surface-container-lowest rounded-lg p-8 shadow-ambient ghost-border space-y-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed-variant">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">palette</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Modo Criativo</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Foco em proporção e estética</p>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-md text-label-md">Livre</span>
+</div>
+<ul class="space-y-3 font-body-md text-body-md text-on-surface-variant">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-size: 20px;">check_circle</span>
+<span>Visualização rápida de fachadas e telhados complexos</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-size: 20px;">check_circle</span>
+<span>Paleta de cores e combinação de texturas em 3D</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-size: 20px;">check_circle</span>
+<span>Rotação orbital suave para checar cada ângulo</span>
+</li>
+</ul>
+</div>
+<!-- Card Survival (Soft Surface / Mint-tinted neutral) -->
+<div class="bg-surface-container-lowest rounded-lg p-8 shadow-ambient ghost-border space-y-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">construction</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Modo Survival</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Foco em planejamento e recursos</p>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md">Econômico</span>
+</div>
+<ul class="space-y-3 font-body-md text-body-md text-on-surface-variant">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-size: 20px;">check_circle</span>
+<span>Lista exata de materiais por baú e por camada</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-size: 20px;">check_circle</span>
+<span>Checklist interativo para marcar blocos já coletados</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-size: 20px;">check_circle</span>
+<span>Construção de baixo para cima sem precisar voar</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Wavy Transition: Lavender -> Soft Neutral -->
+<div class="w-full overflow-hidden leading-none bg-primary-fixed/50">
+<svg class="w-full h-14 md:h-20 block text-surface-container-low fill-current" preserveaspectratio="none" viewbox="0 0 1440 80">
+<path d="M0,56 C320,8 640,80 960,32 C1180,0 1340,32 1440,48 L1440,80 L0,80 Z"></path>
+</svg>
+</div>
+<!-- Section 4: Segunda tela (Surface Container Low) -->
+<section class="bg-surface-container-low py-20" id="segunda-tela">
+<div class="max-w-7xl mx-auto px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Left: Copy -->
+<div class="lg:col-span-5 space-y-6">
+<span class="inline-block px-4 py-1.5 rounded-full bg-surface-container-lowest text-primary font-label-md text-label-md shadow-sm">Segunda tela</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Seu guia no celular ou tablet, sem dar Alt+Tab</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+            Deixe o jogo em tela cheia no monitor principal e acompanhe as camadas pelo celular ao lado do teclado. Sincronização instantânea na sua conta.
+          </p>
+<div class="flex flex-wrap gap-3 pt-2">
+<div class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-lowest ghost-border text-label-md font-label-md text-on-surface">
+<span class="material-symbols-outlined text-primary" style="font-size: 18px;">smartphone</span>
+<span>iOS &amp; Android</span>
+</div>
+<div class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-surface-container-lowest ghost-border text-label-md font-label-md text-on-surface">
+<span class="material-symbols-outlined text-primary" style="font-size: 18px;">sync</span>
+<span>Progresso na nuvem</span>
+</div>
+</div>
+</div>
+<!-- Right: Cozy Gamer Desk Setup Image -->
+<div class="lg:col-span-7">
+<div class="bg-surface-container-lowest rounded-xl p-3 shadow-elevated ghost-border">
+<img alt="Setup gamer aconchegante com monitor e celular exibindo guia 3D" class="w-full h-auto rounded-lg object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrA7ERGng1ZGBQuFn05hcrihTlyH68SEeB3uqpLW6VBLWbqHBgg538ozdE0ChCprxssBz1J5U3r1UZEBeeemTr9On1MEZAfBgoSqVuBXalwKI3xFG8wcfjeID-0K4c1xMgxq3zdUA08O653uOMAS4lqdy0Fz9GphLAKjlmEg1McZkm72de1fiUrjT98feyqzof5yEx4Z-EamIdXa3q_3NGtVBKFO2ePrzLsWlGUwtIWF"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Wavy Transition: Soft Neutral -> Deep Plum -->
+<div class="w-full overflow-hidden leading-none bg-surface-container-low">
+<svg class="w-full h-14 md:h-20 block text-on-secondary-fixed-variant fill-current" preserveaspectratio="none" viewbox="0 0 1440 80">
+<path d="M0,32 C360,80 720,0 1080,48 C1260,72 1380,40 1440,24 L1440,80 L0,80 Z"></path>
+</svg>
+</div>
+<!-- CTA + Footer in Deep Plum (on-secondary-fixed-variant) -->
+<div class="bg-on-secondary-fixed-variant text-on-primary" id="cta-final">
+<!-- Final CTA Banner -->
+<section class="max-w-5xl mx-auto px-8 pt-16 pb-20 text-center space-y-8">
+<h2 class="font-display text-display text-on-primary">Pronto para construir seu próximo mundo?</h2>
+<p class="font-body-lg text-body-lg text-secondary-fixed max-w-2xl mx-auto">
+        Crie sua conta gratuita em segundos, importe seu primeiro projeto e descubra como construir em 3D pode ser leve e divertido.
+      </p>
+<div class="flex flex-wrap justify-center items-center gap-4 pt-2">
+<a class="px-8 py-4 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-lg text-label-lg shadow-elevated hover:-translate-y-0.5 active:scale-95 transition-all duration-200" href="#">
+          Criar conta gratuita
+        </a>
+<a class="px-8 py-4 rounded-full bg-surface-container-lowest/15 text-on-primary font-label-lg text-label-lg hover:bg-surface-container-lowest/25 active:scale-95 transition-all duration-200" href="#como-funciona">
+          Explorar recursos
+        </a>
+</div>
+</section>
+<!-- Footer (Shared Component) -->
+<footer class="border-t border-surface-container-lowest/15">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-8 py-10 gap-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary-fixed" style="font-variation-settings: 'FILL' 1;">view_in_ar</span>
+<span class="font-body-md text-body-md text-secondary-fixed">© 2025 Star Building Assistant. Todos os direitos reservados.</span>
+</div>
+<div class="flex flex-wrap items-center gap-6">
+<a class="font-label-md text-label-md text-secondary-fixed hover:text-on-primary transition-colors duration-200" href="#">Termos de Uso</a>
+<a class="font-label-md text-label-md text-secondary-fixed hover:text-on-primary transition-colors duration-200" href="#">Privacidade</a>
+<a class="font-label-md text-label-md text-secondary-fixed hover:text-on-primary transition-colors duration-200" href="#">Suporte</a>
+<a class="font-label-md text-label-md text-secondary-fixed hover:text-on-primary transition-colors duration-200" href="#">Documentação</a>
+</div>
+</div>
+</footer>
+</div>
+<script>
+    function setLang(lang) {
+      const btnPt = document.getElementById('btn-pt');
+      const btnEn = document.getElementById('btn-en');
+      if (lang === 'pt') {
+        btnPt.className = 'px-3 py-1 rounded-full text-label-md font-label-md bg-surface-container-lowest text-primary shadow-sm transition-all';
+        btnEn.className = 'px-3 py-1 rounded-full text-label-md font-label-md text-on-surface-variant hover:text-primary transition-all';
+      } else {
+        btnEn.className = 'px-3 py-1 rounded-full text-label-md font-label-md bg-surface-container-lowest text-primary shadow-sm transition-all';
+        btnPt.className = 'px-3 py-1 rounded-full text-label-md font-label-md text-on-surface-variant hover:text-primary transition-all';
+      }
+    }
+  </script>
+</body></html>
